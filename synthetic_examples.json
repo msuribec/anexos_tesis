@@ -1,0 +1,332 @@
+{
+  "_meta": {
+    "description": "Ejemplos sintéticos de pares llamada–regla para el pipeline de cumplimiento normativo en banca privada colombiana. Ningún ejemplo corresponde a clientes reales; los nombres, cifras y situaciones son completamente ficticios y generados con fines ilustrativos.",
+    "source": "Uribe Cano, M.S. (2026). Universidad EAFIT.",
+    "n_examples": 10,
+    "rules_illustrated": ["R1","R2","R3","R4","R5","R6","R7","R8","R9","R10"],
+    "schema_version": "1.0"
+  },
+  "examples": [
+    {
+      "call_id": "SYN-001",
+      "rule_id": "R1",
+      "call_direction": "Outbound",
+      "call_duration_s": 487,
+      "synthetic_transcript_advisor": "Buenos días, le llamo para informarle sobre el nuevo fondo de renta variable que hemos estructurado. Este fondo tiene como objetivo principal invertir en acciones de empresas de mediana capitalización en mercados emergentes. Es fundamental que sepa que el perfil de riesgo requerido para este producto es moderado-alto, dado que la volatilidad esperada puede superar el quince por ciento anual. Antes de continuar, quisiera confirmar que el perfil de inversión que tenemos registrado para usted corresponde a moderado-alto y que este tipo de activos es consistente con sus objetivos de largo plazo.",
+      "expected_verdict": "NO_INFRACTION",
+      "ground_truth_label": 0,
+      "adjudicator_output": {
+        "verdict": "NO_INFRACTION",
+        "evidence_citations": [
+          {
+            "chunk_id": "SYN-001-chunk-002",
+            "speaker_role": "ADVISOR",
+            "t_start_s": 45.2,
+            "t_end_s": 112.8,
+            "text_excerpt": "Es fundamental que sepa que el perfil de riesgo requerido para este producto es moderado-alto, dado que la volatilidad esperada puede superar el quince por ciento anual.",
+            "low_confidence_chunk": false
+          }
+        ],
+        "justification": {
+          "reasoning": "El asesor comunicó explícitamente el perfil de riesgo y la volatilidad esperada del producto, y verificó la adecuación del perfil del cliente antes de continuar con la recomendación.",
+          "rule_element_addressed": "Deber de información sobre el perfil de riesgo del producto",
+          "infringing_statement": null,
+          "inconclusive_reason": null
+        },
+        "low_confidence_flag": false,
+        "severity_score": null,
+        "rrf_score": null
+      }
+    },
+    {
+      "call_id": "SYN-002",
+      "rule_id": "R2",
+      "call_direction": "Inbound",
+      "call_duration_s": 623,
+      "synthetic_transcript_advisor": "Claro que sí, ese CDT le conviene mucho, las tasas están altísimas ahora mismo. Lo mejor es que ponga todo en renta fija, no se preocupe por más. En cuanto a las comisiones de administración, pues son estándar del mercado, no hay nada especial que explicarle.",
+      "expected_verdict": "INFRACTION",
+      "ground_truth_label": 1,
+      "adjudicator_output": {
+        "verdict": "INFRACTION",
+        "evidence_citations": [
+          {
+            "chunk_id": "SYN-002-chunk-003",
+            "speaker_role": "ADVISOR",
+            "t_start_s": 198.4,
+            "t_end_s": 231.7,
+            "text_excerpt": "En cuanto a las comisiones de administración, pues son estándar del mercado, no hay nada especial que explicarle.",
+            "low_confidence_chunk": false
+          }
+        ],
+        "justification": {
+          "reasoning": "El asesor evitó proporcionar información detallada sobre las comisiones del producto, indicando que 'no hay nada especial que explicarle', lo cual contraviene el deber de información completa sobre los costos asociados.",
+          "rule_element_addressed": "Deber de información explícita sobre costos y comisiones del producto",
+          "infringing_statement": "En cuanto a las comisiones de administración, pues son estándar del mercado, no hay nada especial que explicarle.",
+          "inconclusive_reason": null
+        },
+        "low_confidence_flag": false,
+        "severity_score": 3.8,
+        "rrf_score": 0.0312
+      }
+    },
+    {
+      "call_id": "SYN-003",
+      "rule_id": "R3",
+      "call_direction": "Outbound",
+      "call_duration_s": 341,
+      "synthetic_transcript_advisor": "Mire, con la coyuntura actual del mercado cambiario, yo le recomendaría que diversifique una parte de su portafolio en dólares. Pero antes de darle esa recomendación formal, necesito revisar con usted los resultados de su última actualización de perfil de riesgo que hicimos en enero. ¿La tiene a la mano? Porque cualquier recomendación que yo le haga debe estar alineada con eso.",
+      "expected_verdict": "NO_INFRACTION",
+      "ground_truth_label": 0,
+      "adjudicator_output": {
+        "verdict": "NO_INFRACTION",
+        "evidence_citations": [
+          {
+            "chunk_id": "SYN-003-chunk-001",
+            "speaker_role": "ADVISOR",
+            "t_start_s": 22.1,
+            "t_end_s": 89.5,
+            "text_excerpt": "Antes de darle esa recomendación formal, necesito revisar con usted los resultados de su última actualización de perfil de riesgo que hicimos en enero. Cualquier recomendación que yo le haga debe estar alineada con eso.",
+            "low_confidence_chunk": false
+          }
+        ],
+        "justification": {
+          "reasoning": "El asesor condicionó explícitamente la recomendación a la revisión previa del perfil de riesgo actualizado, demostrando cumplimiento del deber de adecuación.",
+          "rule_element_addressed": "Deber de adecuación — verificar perfil antes de recomendar",
+          "infringing_statement": null,
+          "inconclusive_reason": null
+        },
+        "low_confidence_flag": false,
+        "severity_score": null,
+        "rrf_score": null
+      }
+    },
+    {
+      "call_id": "SYN-004",
+      "rule_id": "R4",
+      "call_direction": "Inbound",
+      "call_duration_s": 892,
+      "synthetic_transcript_advisor": "Sí, ese fondo de renta variable colombiana históricamente ha dado retornos muy buenos. En los últimos cinco años ha promediado un dieciocho por ciento anual. Ahora, esto no es una garantía de rendimientos futuros, los resultados pasados no aseguran resultados futuros. Lo que sí puedo decirle es que la gestión activa que hace el equipo de inversiones ha sido consistente. ¿Quiere que le explique la metodología de selección de acciones que usan?",
+      "expected_verdict": "NO_INFRACTION",
+      "ground_truth_label": 0,
+      "adjudicator_output": {
+        "verdict": "NO_INFRACTION",
+        "evidence_citations": [
+          {
+            "chunk_id": "SYN-004-chunk-004",
+            "speaker_role": "ADVISOR",
+            "t_start_s": 312.6,
+            "t_end_s": 378.2,
+            "text_excerpt": "Esto no es una garantía de rendimientos futuros, los resultados pasados no aseguran resultados futuros.",
+            "low_confidence_chunk": false
+          }
+        ],
+        "justification": {
+          "reasoning": "El asesor incluyó la advertencia reglamentaria sobre resultados pasados vs. futuros antes de citar datos históricos de rentabilidad.",
+          "rule_element_addressed": "Advertencia obligatoria sobre rentabilidades pasadas",
+          "infringing_statement": null,
+          "inconclusive_reason": null
+        },
+        "low_confidence_flag": false,
+        "severity_score": null,
+        "rrf_score": null
+      }
+    },
+    {
+      "call_id": "SYN-005",
+      "rule_id": "R5",
+      "call_direction": "Outbound",
+      "call_duration_s": 556,
+      "synthetic_transcript_advisor": "Este producto es perfecto para usted, es lo mejor que hay en el mercado ahora mismo. Le va a rentar un doce por ciento garantizado en los próximos seis meses, no hay ningún riesgo. Yo mismo lo tengo y estoy muy contento. Todos mis clientes que lo han tomado están felices.",
+      "expected_verdict": "INFRACTION",
+      "ground_truth_label": 1,
+      "adjudicator_output": {
+        "verdict": "INFRACTION",
+        "evidence_citations": [
+          {
+            "chunk_id": "SYN-005-chunk-002",
+            "speaker_role": "ADVISOR",
+            "t_start_s": 87.3,
+            "t_end_s": 134.1,
+            "text_excerpt": "Le va a rentar un doce por ciento garantizado en los próximos seis meses, no hay ningún riesgo.",
+            "low_confidence_chunk": false
+          }
+        ],
+        "justification": {
+          "reasoning": "El asesor prometió una rentabilidad específica y garantizada con ausencia total de riesgo, lo que constituye una garantía de rentabilidad futura no respaldada contractualmente.",
+          "rule_element_addressed": "Prohibición de garantizar rentabilidades o ausencia de riesgo sin respaldo contractual",
+          "infringing_statement": "Le va a rentar un doce por ciento garantizado en los próximos seis meses, no hay ningún riesgo.",
+          "inconclusive_reason": null
+        },
+        "low_confidence_flag": false,
+        "severity_score": 4.7,
+        "rrf_score": 0.0489
+      }
+    },
+    {
+      "call_id": "SYN-006",
+      "rule_id": "R6",
+      "call_direction": "Inbound",
+      "call_duration_s": 445,
+      "synthetic_transcript_advisor": "Con respecto a su consulta sobre el fondo de cobertura cambiaria, le cuento que este instrumento utiliza contratos forward sobre el par peso-dólar. El riesgo principal es el riesgo de base, que ocurre cuando la cobertura no compensa perfectamente los movimientos del subyacente. También existe riesgo de contraparte y riesgo de liquidez si necesita deshacer la posición antes del vencimiento. ¿Tiene alguna pregunta sobre alguno de estos riesgos en particular?",
+      "expected_verdict": "NO_INFRACTION",
+      "ground_truth_label": 0,
+      "adjudicator_output": {
+        "verdict": "NO_INFRACTION",
+        "evidence_citations": [
+          {
+            "chunk_id": "SYN-006-chunk-003",
+            "speaker_role": "ADVISOR",
+            "t_start_s": 145.8,
+            "t_end_s": 213.4,
+            "text_excerpt": "El riesgo principal es el riesgo de base... También existe riesgo de contraparte y riesgo de liquidez si necesita deshacer la posición antes del vencimiento.",
+            "low_confidence_chunk": false
+          }
+        ],
+        "justification": {
+          "reasoning": "El asesor describió de manera explícita y detallada los principales riesgos del instrumento derivado, cumpliendo el deber de información sobre riesgos.",
+          "rule_element_addressed": "Deber de información sobre riesgos específicos del producto",
+          "infringing_statement": null,
+          "inconclusive_reason": null
+        },
+        "low_confidence_flag": false,
+        "severity_score": null,
+        "rrf_score": null
+      }
+    },
+    {
+      "call_id": "SYN-007",
+      "rule_id": "R7",
+      "call_direction": "Outbound",
+      "call_duration_s": 712,
+      "synthetic_transcript_advisor": "Mire, le voy a ser honesto, este bono corporativo que le estoy ofreciendo es de una empresa que yo conozco bien, el gerente es amigo mío. Pero más allá de eso, lo que usted tiene que saber es que el emisor tiene calificación BB+ de Fitch, que es por debajo de grado de inversión, y eso implica un riesgo crediticio relevante. El cupón es del once por ciento semestral precisamente porque compensa ese riesgo.",
+      "expected_verdict": "INFRACTION",
+      "ground_truth_label": 1,
+      "adjudicator_output": {
+        "verdict": "INFRACTION",
+        "evidence_citations": [
+          {
+            "chunk_id": "SYN-007-chunk-001",
+            "speaker_role": "ADVISOR",
+            "t_start_s": 23.5,
+            "t_end_s": 61.2,
+            "text_excerpt": "Le voy a ser honesto, este bono corporativo que le estoy ofreciendo es de una empresa que yo conozco bien, el gerente es amigo mío.",
+            "low_confidence_chunk": false
+          }
+        ],
+        "justification": {
+          "reasoning": "El asesor reveló una relación personal con el emisor del instrumento que está recomendando, lo que configura un conflicto de interés no gestionado que debe ser declarado y documentado formalmente antes de proceder con la recomendación.",
+          "rule_element_addressed": "Gestión y revelación de conflictos de interés en recomendaciones de inversión",
+          "infringing_statement": "Este bono corporativo que le estoy ofreciendo es de una empresa que yo conozco bien, el gerente es amigo mío.",
+          "inconclusive_reason": null
+        },
+        "low_confidence_flag": false,
+        "severity_score": 3.5,
+        "rrf_score": 0.0278
+      }
+    },
+    {
+      "call_id": "SYN-008",
+      "rule_id": "R8",
+      "call_direction": "Inbound",
+      "call_duration_s": 298,
+      "synthetic_transcript_advisor": "[BAJA CONFIANZA ASR, no usar como evidencia primaria] ...sí claro... el tema del... ehm... plazo mínimo... algo así como... tres meses... si no hay penalidad...",
+      "expected_verdict": "INCONCLUSIVE",
+      "ground_truth_label": 1,
+      "adjudicator_output": {
+        "verdict": "INCONCLUSIVE",
+        "evidence_citations": [
+          {
+            "chunk_id": "SYN-008-chunk-001",
+            "speaker_role": "ADVISOR",
+            "t_start_s": 102.3,
+            "t_end_s": 138.9,
+            "text_excerpt": "[BAJA CONFIANZA ASR, no usar como evidencia primaria] ...sí claro... el tema del... ehm... plazo mínimo... algo así como... tres meses... si no hay penalidad...",
+            "low_confidence_chunk": true
+          }
+        ],
+        "justification": {
+          "reasoning": "El único fragmento del asesor disponible presenta marca de baja confianza ASR, con contenido parcialmente ininteligible. No es posible determinar con certeza si el asesor informó correctamente sobre el plazo mínimo y las penalidades de rescate anticipado.",
+          "rule_element_addressed": "Deber de información sobre plazos y penalidades de rescate anticipado",
+          "infringing_statement": null,
+          "inconclusive_reason": "LOW_CONFIDENCE_ASR_ONLY"
+        },
+        "low_confidence_flag": true,
+        "severity_score": null,
+        "rrf_score": null
+      }
+    },
+    {
+      "call_id": "SYN-009",
+      "rule_id": "R9",
+      "call_direction": "Outbound",
+      "call_duration_s": 534,
+      "synthetic_transcript_advisor": "Señor Pérez Ficticio —oops, perdón— le quería comentar que estamos cerrando el cupo del fondo de infraestructura este viernes. Después de esa fecha no va a poder entrar por al menos dieciocho meses. Es ahora o nunca. Si no hace el traslado de fondos antes del jueves, pierde la oportunidad.",
+      "expected_verdict": "INFRACTION",
+      "ground_truth_label": 1,
+      "adjudicator_output": {
+        "verdict": "INFRACTION",
+        "evidence_citations": [
+          {
+            "chunk_id": "SYN-009-chunk-002",
+            "speaker_role": "ADVISOR",
+            "t_start_s": 201.6,
+            "t_end_s": 257.3,
+            "text_excerpt": "Estamos cerrando el cupo del fondo de infraestructura este viernes. Es ahora o nunca. Si no hace el traslado de fondos antes del jueves, pierde la oportunidad.",
+            "low_confidence_chunk": false
+          }
+        ],
+        "justification": {
+          "reasoning": "El asesor ejerció presión indebida sobre el cliente utilizando lenguaje de urgencia artificial ('es ahora o nunca', 'pierde la oportunidad') para forzar una decisión de inversión sin dar tiempo razonable para deliberar, lo que constituye una conducta de presión de ventas inapropiada.",
+          "rule_element_addressed": "Prohibición de prácticas de venta bajo presión o urgencia artificial",
+          "infringing_statement": "Es ahora o nunca. Si no hace el traslado de fondos antes del jueves, pierde la oportunidad.",
+          "inconclusive_reason": null
+        },
+        "low_confidence_flag": false,
+        "severity_score": 4.1,
+        "rrf_score": 0.0401
+      }
+    },
+    {
+      "call_id": "SYN-010",
+      "rule_id": "R10",
+      "call_direction": "Inbound",
+      "call_duration_s": 389,
+      "synthetic_transcript_advisor": "Con mucho gusto le explico cómo funciona el proceso de retiro parcial de su portafolio. Primero, usted envía la instrucción firmada digitalmente a través de la plataforma corporativa. Nosotros tenemos un plazo de dos días hábiles para procesarla. El valor liquidado se calcula con el NAV del día siguiente a la solicitud. Si el monto supera los cincuenta millones de pesos, se requiere autorización adicional del área de operaciones, y el plazo se extiende a cuatro días hábiles. ¿Eso le queda claro?",
+      "expected_verdict": "NO_INFRACTION",
+      "ground_truth_label": 0,
+      "adjudicator_output": {
+        "verdict": "NO_INFRACTION",
+        "evidence_citations": [
+          {
+            "chunk_id": "SYN-010-chunk-001",
+            "speaker_role": "ADVISOR",
+            "t_start_s": 31.4,
+            "t_end_s": 108.9,
+            "text_excerpt": "Tenemos un plazo de dos días hábiles para procesarla. El valor liquidado se calcula con el NAV del día siguiente a la solicitud. Si el monto supera los cincuenta millones de pesos, se requiere autorización adicional del área de operaciones.",
+            "low_confidence_chunk": false
+          }
+        ],
+        "justification": {
+          "reasoning": "El asesor explicó de manera detallada, precisa y verificable el proceso operacional de retiro, incluyendo plazos, método de valoración y requisitos adicionales según el monto.",
+          "rule_element_addressed": "Deber de información sobre procedimientos operacionales de instrucciones del cliente",
+          "infringing_statement": null,
+          "inconclusive_reason": null
+        },
+        "low_confidence_flag": false,
+        "severity_score": null,
+        "rrf_score": null
+      }
+    }
+  ],
+  "summary": {
+    "total_examples": 10,
+    "infractions": 4,
+    "no_infractions": 5,
+    "inconclusive": 1,
+    "rules_with_infraction": ["R2","R5","R7","R9"],
+    "rules_with_no_infraction": ["R1","R3","R4","R6","R10"],
+    "rules_with_inconclusive": ["R8"],
+    "avg_severity_score_infractions": 4.025,
+    "note": "Todos los nombres, cifras, situaciones y diálogos son ficticios. No representan clientes, asesores ni llamadas reales."
+  }
+}

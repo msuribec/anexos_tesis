@@ -1,0 +1,178 @@
+# ============================================================
+# Hiperparámetros del pipeline ASR + Diarización + RAG
+# Fuente: Uribe Cano, M.S. (2026). Integración de ASR y RAG
+#         para monitoreo de cumplimiento normativo en banca
+#         privada colombiana. Universidad EAFIT.
+# Corresponde a: Anexos B, C, D, E de la tesis.
+# ============================================================
+
+# ----------------------------------------------------------
+# MÓDULO 1: Preprocesamiento de audio (Anexo C)
+# ----------------------------------------------------------
+preprocessing:
+  target_sample_rate_hz: 16000          # Frecuencia de muestreo objetivo (WAV mono)
+  loudness_standard: "EBU R128"         # Norma de normalización de volumen (ffmpeg-normalize)
+  vad_temporal_resolution_ms: 10        # Resolución temporal del VAD (Pyannote/segmentation-3.0)
+  snr_threshold_db: 15                  # Umbral SNR bajo el cual se aplica reducción de ruido
+  audio_format: "WAV"                   # Formato de entrada (lossless)
+  channels: 1                           # Mono
+
+# ----------------------------------------------------------
+# MÓDULO 2: Diarización de hablantes (Anexo C)
+# ----------------------------------------------------------
+diarization:
+  model: "pyannote/speaker-diarization-3.1"
+  vad_model: "pyannote/segmentation-3.0"
+  min_speakers: 2                       # Restricción mínima de hablantes
+  max_speakers: 4                       # Restricción máxima (evita fragmentaciones espurias)
+  clustering_method: "agglomerative"    # Agrupación aglomerativa sobre x-vectores
+  speaker_labels:
+    - "SPEAKER_00"
+    - "SPEAKER_01"
+
+# ----------------------------------------------------------
+# MÓDULO 3: ASR — ajuste fino Whisper large-v3 con LoRA (Anexo B)
+# ----------------------------------------------------------
+asr:
+  base_model: "openai/whisper-large-v3"
+  framework: "WhisperX"
+  alignment_model: "wav2vec2"           # Alineación forzada para marcas temporales a nivel de palabra
+
+  lora:
+    rank: 16                            # r — rango de los adaptadores LoRA
+    target_modules:
+      - "decoder_self_attention_q"
+      - "decoder_self_attention_v"
+      - "decoder_cross_attention_q"
+      - "decoder_cross_attention_v"
+    trainable_parameters_approx: 5_240_000   # ≈ 5,24 M parámetros entrenables
+
+  training:
+    optimizer: "AdamW"
+    learning_rate_initial: 5.0e-5       # η₀
+    warmup_strategy: "linear"
+    warmup_steps: 250
+    lr_decay_strategy: "cosine"
+    batch_size: 8
+    evaluation_frequency_steps: 50
+    early_stopping_patience: 5         # Parada si WER no mejora en 5 eval. consecutivas
+    loss_function: "cross_entropy_per_token"
+    checkpoint_criterion: "min_WER_validation"
+
+  inference:
+    compute_word_confidence: true
+    low_confidence_marker: "[BAJA CONFIANZA ASR, no usar como evidencia primaria]"
+
+# ----------------------------------------------------------
+# MÓDULO 4: Asignación de roles (asesor / cliente)
+# ----------------------------------------------------------
+role_assignment:
+  model: "amazon.nova-pro-v1:0"         # Amazon Nova Pro — disponible en Bedrock corporativo
+  temperature: 0                        # Reproducibilidad determinista
+  input_fields:
+    - "call_direction"                  # Entrante / Saliente
+    - "speaker_ids"                     # SPEAKER_00, SPEAKER_01, ...
+    - "full_transcript"
+  output_format: "JSON"
+  role_map:
+    advisor: "ASESOR"
+    client: "CLIENTE"
+    other: "OTRO"
+
+# ----------------------------------------------------------
+# MÓDULO 5: Fragmentación e indexación (Anexo D)
+# ----------------------------------------------------------
+chunking:
+  max_chunk_words: 220                  # Tamaño máximo de fragmento (palabras)
+  min_chunk_words_for_fusion: 15        # Fragmentos menores se fusionan con el adyacente
+  silence_threshold_for_new_chunk_s: 30 # Silencio mínimo para iniciar nuevo fragmento
+  respect_speaker_boundaries: true      # Cada cambio de hablante inicia fragmento nuevo
+  chunk_header_template: |
+    [RESUMEN DE LLAMADA: {resumen_global}]
+    [{ROL} | {t_inicio}s–{t_fin}s | conf:{conf_min:.2f}]
+    [CONTEXTO | turno cliente anterior] {turno_cliente}
+  summary_model: "amazon.nova-pro-v1:0" # Modelo usado para generar resumen_global (2-3 oraciones)
+  summary_max_sentences: 3
+
+indexing:
+  embedding_model: "cohere.embed-multilingual-v3"
+  embedding_dimension: 1024
+  index_engine: "Amazon OpenSearch Service"
+  vector_engine: "Lucene HNSW"
+  hnsw_m: 16                            # Parámetro m del grafo HNSW
+  hnsw_ef_construction: 128             # ef_construction del índice HNSW
+  text_analyzer: "spanish"             # Analizador BM25 en español (OpenSearch built-in)
+  doc_type_field: "doc_type"
+  doc_type_values:
+    transcript: "transcript_chunk"
+    rule: "manual_rule"
+  metadata_prefilter_field: "call_id"   # Pre-filtrado por llamada antes de similitud vectorial
+
+# ----------------------------------------------------------
+# MÓDULO 6: Recuperación híbrida y reranking (Anexo D / E)
+# ----------------------------------------------------------
+retrieval:
+  hybrid_alpha: 0.54                    # α — peso BM25 en s_hybrid = α·s̃_bm25 + (1-α)·s̃_densa
+                                        # Calibrado sobre D_rag mediante búsqueda en grilla [0,1]
+  candidates_per_method: 20             # k' — candidatos iniciales por método (BM25 y denso)
+  normalization: "min-max"              # Normalización independiente por consulta
+  metadata_filter:
+    call_id: "{call_id}"                # Aislamiento de evidencia por llamada
+    speaker_role: "ADVISOR"             # Solo fragmentos del asesor como evidencia potencial
+
+reranking:
+  model_type: "cross-encoder"           # Cross-encoder para reranking semántico profundo
+  final_candidates_k: 5                 # k — fragmentos finales tras reranking
+
+# ----------------------------------------------------------
+# MÓDULO 7: Adjudicación de cumplimiento — LLM (Anexo E)
+# ----------------------------------------------------------
+adjudication:
+  model: "claude-sonnet-4-6"            # Claude Sonnet 4.6 (Anthropic)
+  temperature: 0                        # Determinismo total
+  max_schema_retries: 2                 # Reintentos si la salida no cumple el esquema JSON
+  parallel_rules: true                  # Las 10 reglas se evalúan en paralelo por llamada
+  input_tokens_per_rule_approx: 2000
+  output_tokens_per_rule_approx: 300
+  hallucination_controls:
+    - "Prohibido usar información externa al contexto recuperado"
+    - "Prohibido inferir hechos no presentes en la evidencia"
+    - "El resumen global NO puede citarse como soporte de infracción"
+    - "Fragmentos low_confidence no constituyen evidencia primaria"
+
+# ----------------------------------------------------------
+# MÓDULO 8: Evaluación — G-Eval y métricas RAGAS (Anexo E)
+# ----------------------------------------------------------
+evaluation:
+  severity_model: "meta.llama3-1-70b-instruct-v1:0"   # Meta Llama 3.1 70B Instruct
+  severity_scale_max: 5                 # S_max — escala discreta {1,2,3,4,5}
+  severity_method: "G-Eval"            # Derivación por logits sobre tokens de puntuación
+  severity_tokens: [1, 2, 3, 4, 5]
+
+  ragas_metrics:
+    - "context_coverage"               # CC — orientada a recall de recuperación
+    - "faithfulness"                   # F  — proporción de afirmaciones sustentadas en contexto
+
+  rrf:
+    k_smoothing: 60                    # k estándar de Cormack et al. (2009)
+    input_rankings:
+      - "severity_g_eval"
+      - "ragas_faithfulness"
+      - "ragas_context_coverage"
+    review_thresholds_pct: [10, 20]    # Umbrales operativos de revisión humana
+
+  classification_metrics:
+    - "precision"
+    - "recall"
+    - "f1_macro"
+    - "accuracy"
+    - "balanced_accuracy"
+    - "specificity"
+    - "auroc"
+
+  annotator_consistency:
+    method: "Cohen kappa"
+    reannotation_sample: 50            # Llamadas re-etiquetadas
+    reannotation_pairs: 500            # Pares llamada-regla (50 × 10 reglas)
+    memory_mitigation_months: 6        # Intervalo entre rondas de anotación
+    bootstrap_ci_coverage: 0.95

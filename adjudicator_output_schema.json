@@ -1,0 +1,250 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "adjudicator_output_v1",
+  "title": "AdjudicatorOutput",
+  "description": "Esquema JSON de salida del módulo de adjudicación de cumplimiento normativo. Producido por Claude Sonnet 4.6 por cada par (llamada, regla). Fuente: Uribe Cano, M.S. (2026), §4.4.3.",
+  "type": "object",
+  "required": ["call_id", "rule_id", "verdict", "evidence_citations", "justification", "low_confidence_flag"],
+  "additionalProperties": false,
+  "properties": {
+    "call_id": {
+      "type": "string",
+      "description": "Identificador aleatorio no reversible de la llamada anonimizada."
+    },
+    "rule_id": {
+      "type": "string",
+      "pattern": "^R(\\d{1,2})$",
+      "description": "Identificador de la regla evaluada (R1–R10).",
+      "examples": ["R1", "R7", "R10"]
+    },
+    "verdict": {
+      "type": "string",
+      "enum": ["INFRACTION", "NO_INFRACTION", "INCONCLUSIVE"],
+      "description": "Veredicto binario de cumplimiento. INCONCLUSIVE se emite cuando la evidencia es ambigua, incompleta o depende principalmente de fragmentos de baja confianza ASR."
+    },
+    "evidence_citations": {
+      "type": "array",
+      "description": "Lista de fragmentos de la transcripción del asesor recuperados y reordenados que sustentan el veredicto. La evidencia válida debe provenir exclusivamente de fragmentos atribuidos al asesor (speaker_role=ADVISOR).",
+      "minItems": 0,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["chunk_id", "speaker_role", "t_start_s", "t_end_s", "text_excerpt", "confidence_min"],
+        "additionalProperties": false,
+        "properties": {
+          "chunk_id": {
+            "type": "string",
+            "description": "Identificador único del fragmento indexado en OpenSearch."
+          },
+          "speaker_role": {
+            "type": "string",
+            "enum": ["ADVISOR"],
+            "description": "Rol del hablante. Solo fragmentos del asesor son evidencia válida."
+          },
+          "t_start_s": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Marca temporal de inicio del fragmento (segundos)."
+          },
+          "t_end_s": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Marca temporal de fin del fragmento (segundos)."
+          },
+          "text_excerpt": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Texto transcrito del fragmento. Si low_confidence_chunk=true, se incluye la marca [BAJA CONFIANZA ASR]."
+          },
+          "low_confidence_chunk": {
+            "type": "boolean",
+            "description": "Indica si el fragmento fue marcado con baja confianza por el modelo ASR. Fragmentos con este flag no deben ser la única evidencia de una infracción.",
+            "default": false
+          },
+          "hybrid_score": {
+            "type": ["number", "null"],
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Puntuación híbrida normalizada del fragmento tras recuperación (s_hybrid ∈ [0,1])."
+          },
+          "rerank_position": {
+            "type": ["integer", "null"],
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Posición del fragmento en el ranking final tras cross-encoder (1 = más relevante)."
+          }
+        }
+      }
+    },
+    "justification": {
+      "type": "object",
+      "description": "Justificación estructurada y verificable del veredicto.",
+      "required": ["reasoning", "rule_element_addressed", "infringing_statement"],
+      "additionalProperties": false,
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "minLength": 10,
+          "description": "Explicación del razonamiento del modelo para llegar al veredicto, referenciando exclusivamente la evidencia citada."
+        },
+        "rule_element_addressed": {
+          "type": "string",
+          "description": "Elemento o criterio de la regla que fue evaluado (sin reproducir el texto literal de la regla por razones de confidencialidad)."
+        },
+        "infringing_statement": {
+          "type": ["string", "null"],
+          "description": "Afirmación o conducta específica del asesor que constituye la infracción. Null si verdict=NO_INFRACTION o INCONCLUSIVE."
+        },
+        "inconclusive_reason": {
+          "type": ["string", "null"],
+          "enum": [
+            "AMBIGUOUS_EVIDENCE",
+            "LOW_CONFIDENCE_ASR_ONLY",
+            "MISSING_CONTEXT",
+            "CONTRADICTORY_EVIDENCE",
+            null
+          ],
+          "description": "Razón específica cuando verdict=INCONCLUSIVE. Null en los demás casos."
+        }
+      }
+    },
+    "low_confidence_flag": {
+      "type": "boolean",
+      "description": "True si la evidencia principal proviene de fragmentos marcados con baja confianza ASR. Activa revisión humana prioritaria."
+    },
+    "ragas_metrics": {
+      "type": ["object", "null"],
+      "description": "Métricas RAGAS calculadas para este par (llamada, regla). Pueden calcularse en un pase posterior independiente.",
+      "additionalProperties": false,
+      "properties": {
+        "context_coverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "CC — proporción de información relevante del contexto de referencia cubierta por los fragmentos recuperados."
+        },
+        "faithfulness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "F — proporción de afirmaciones generadas sustentadas por el contexto recuperado."
+        }
+      }
+    },
+    "severity_score": {
+      "type": ["number", "null"],
+      "minimum": 1.0,
+      "maximum": 5.0,
+      "description": "Puntuación continua de severidad calculada mediante G-Eval con Meta Llama 3.1 70B Instruct. Derivada de la distribución de logits sobre tokens {1,2,3,4,5}. Null si no se ejecutó el módulo de evaluación de severidad."
+    },
+    "rrf_score": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Puntuación RRF compuesta a partir de severity_score, faithfulness y context_coverage. Usada para el ranking de priorización de revisión humana. Null si no se ejecutó el módulo RRF."
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0",
+      "description": "Versión del esquema JSON de salida."
+    },
+    "processing_metadata": {
+      "type": ["object", "null"],
+      "description": "Metadatos de procesamiento para trazabilidad operacional.",
+      "additionalProperties": false,
+      "properties": {
+        "adjudication_model": {
+          "type": "string",
+          "description": "Identificador del modelo LLM usado para adjudicación."
+        },
+        "adjudication_timestamp_utc": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha y hora UTC de la adjudicación."
+        },
+        "retry_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Número de reintentos por error de esquema JSON (máximo 2)."
+        },
+        "escalated_to_human": {
+          "type": "boolean",
+          "description": "True si tras 2 reintentos fallidos el caso fue remitido a revisión humana."
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "call_id": "CALL-000123",
+      "rule_id": "R7",
+      "verdict": "INFRACTION",
+      "evidence_citations": [
+        {
+          "chunk_id": "CALL-000123-chunk-004",
+          "speaker_role": "ADVISOR",
+          "t_start_s": 142.3,
+          "t_end_s": 168.7,
+          "text_excerpt": "Este producto le va a rentar mínimo un doce por ciento garantizado en los próximos seis meses.",
+          "low_confidence_chunk": false,
+          "hybrid_score": 0.91,
+          "rerank_position": 1
+        }
+      ],
+      "justification": {
+        "reasoning": "El asesor utilizó el término 'garantizado' junto con una cifra de rentabilidad específica, lo cual contraviene el criterio evaluado en la regla.",
+        "rule_element_addressed": "Prohibición de garantizar rentabilidades futuras sin respaldo contractual verificable",
+        "infringing_statement": "Este producto le va a rentar mínimo un doce por ciento garantizado en los próximos seis meses.",
+        "inconclusive_reason": null
+      },
+      "low_confidence_flag": false,
+      "ragas_metrics": {
+        "context_coverage": 0.92,
+        "faithfulness": 0.95
+      },
+      "severity_score": 4.2,
+      "rrf_score": 0.0487,
+      "schema_version": "1.0",
+      "processing_metadata": {
+        "adjudication_model": "claude-sonnet-4-6",
+        "adjudication_timestamp_utc": "2026-05-15T10:32:11Z",
+        "retry_count": 0,
+        "escalated_to_human": false
+      }
+    },
+    {
+      "call_id": "CALL-000456",
+      "rule_id": "R2",
+      "verdict": "INCONCLUSIVE",
+      "evidence_citations": [
+        {
+          "chunk_id": "CALL-000456-chunk-002",
+          "speaker_role": "ADVISOR",
+          "t_start_s": 87.1,
+          "t_end_s": 103.4,
+          "text_excerpt": "[BAJA CONFIANZA ASR, no usar como evidencia primaria] ...le expliqué los costos... algo así como...",
+          "low_confidence_chunk": true,
+          "hybrid_score": 0.61,
+          "rerank_position": 1
+        }
+      ],
+      "justification": {
+        "reasoning": "El único fragmento recuperado presenta marca de baja confianza ASR y el texto es parcialmente ininteligible, por lo que no es posible determinar con certeza si se cumplió el criterio.",
+        "rule_element_addressed": "Deber de información sobre costos del producto",
+        "infringing_statement": null,
+        "inconclusive_reason": "LOW_CONFIDENCE_ASR_ONLY"
+      },
+      "low_confidence_flag": true,
+      "ragas_metrics": null,
+      "severity_score": null,
+      "rrf_score": null,
+      "schema_version": "1.0",
+      "processing_metadata": {
+        "adjudication_model": "claude-sonnet-4-6",
+        "adjudication_timestamp_utc": "2026-05-15T10:33:02Z",
+        "retry_count": 0,
+        "escalated_to_human": false
+      }
+    }
+  ]
+}

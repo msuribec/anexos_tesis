@@ -1,0 +1,105 @@
+# ============================================================
+# Semillas aleatorias del pipeline
+# Fuente: Uribe Cano, M.S. (2026). Universidad EAFIT.
+#
+# NOTA IMPORTANTE: La tesis no reporta explícitamente valores
+# de semilla para cada componente. Los valores marcados con
+# [NO REPORTADO] corresponden a semillas no documentadas en el
+# manuscrito. Los valores propuestos aquí son convencionales
+# para reproducibilidad y deben confirmarse con el código fuente
+# de la autora antes de reutilizar.
+# ============================================================
+
+# ----------------------------------------------------------
+# SEMILLAS EXPLÍCITAMENTE INFERIBLES DE LA TESIS
+# ----------------------------------------------------------
+reported:
+  # Particionamiento estratificado de datos
+  # La tesis describe D = D_dev ∪ D_test con |D_dev|=2572, |D_test|=643
+  # y restricción de que llamadas de un mismo cliente anónimo
+  # no aparezcan en ambas particiones.
+  data_split:
+    seed: null                          # [NO REPORTADO] — confirmar con autora
+    split_strategy: "stratified_by_client_id"
+    dev_size: 2572
+    test_size: 643
+    total: 3215
+
+  # Muestra de re-anotación para consistencia intra-anotador
+  # 50 llamadas seleccionadas aleatoriamente (estratificadas), distintas
+  # de todos los conjuntos de entrenamiento/validación/prueba.
+  reannotation_sample:
+    seed: null                          # [NO REPORTADO] — confirmar con autora
+    sample_size_calls: 50
+    sample_size_pairs: 500             # 50 llamadas × 10 reglas
+
+  # Conjuntos de ajuste fino ASR (D_ft) y validación ASR (D_val_ASR)
+  # La tesis indica que son disjuntos y que D_ft tiene 200 llamadas.
+  asr_finetuning_split:
+    seed: null                          # [NO REPORTADO]
+    d_ft_size: 200
+    d_val_asr_size: 200
+
+  # Conjunto de diarización (D_dar): 100 llamadas anotadas en RTTM
+  diarization_test_split:
+    seed: null                          # [NO REPORTADO]
+    d_dar_size: 100
+
+  # Conjunto de validación RAG (D_rag): 500 llamadas
+  rag_validation_split:
+    seed: null                          # [NO REPORTADO]
+    d_rag_size: 500
+
+# ----------------------------------------------------------
+# SEMILLAS PARA REPRODUCIR EL ENTRENAMIENTO LoRA
+# ----------------------------------------------------------
+training:
+  # PyTorch / CUDA
+  torch_seed: null                      # [NO REPORTADO]
+  cuda_deterministic: null              # [NO REPORTADO]
+  # Recomendación estándar para reproducibilidad:
+  # import torch, random, numpy as np
+  # torch.manual_seed(SEED)
+  # np.random.seed(SEED)
+  # random.seed(SEED)
+
+# ----------------------------------------------------------
+# COMPONENTES DETERMINISTAS (sin semilla necesaria)
+# ----------------------------------------------------------
+deterministic_components:
+  adjudication_llm:
+    model: "claude-sonnet-4-6"
+    temperature: 0
+    note: "Temperatura 0 hace la adjudicación determinista dado el contexto."
+
+  role_assignment_llm:
+    model: "amazon.nova-pro-v1:0"
+    temperature: 0
+    note: "Versión fijada explícitamente para garantizar reproducibilidad."
+
+  hybrid_retrieval:
+    bm25_alpha: 0.54
+    note: "BM25 es determinista. El índice HNSW es aproximado pero reproducible
+           con mismo ef_construction y misma semilla de construcción del índice."
+
+  severity_llm:
+    model: "meta.llama3-1-70b-instruct-v1:0"
+    note: "Puntuación derivada de logits internos — determinista dado temperatura fija."
+
+# ----------------------------------------------------------
+# PLANTILLA PARA FIJACIÓN DE SEMILLAS (Python)
+# ----------------------------------------------------------
+seed_fixture_template: |
+  import random
+  import numpy as np
+  import torch
+
+  GLOBAL_SEED = 42  # Reemplazar con semilla reportada por la autora
+
+  random.seed(GLOBAL_SEED)
+  np.random.seed(GLOBAL_SEED)
+  torch.manual_seed(GLOBAL_SEED)
+  if torch.cuda.is_available():
+      torch.cuda.manual_seed_all(GLOBAL_SEED)
+      torch.backends.cudnn.deterministic = True
+      torch.backends.cudnn.benchmark = False
