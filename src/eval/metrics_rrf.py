@@ -1,6 +1,4 @@
 """
-metrics_rrf.py
-==============
 Fusión de Rangos Recíprocos (RRF — Reciprocal Rank Fusion) y métricas
 de priorización para el pipeline de cumplimiento normativo.
 
@@ -26,6 +24,10 @@ from typing import Sequence
 import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
+
+from logging_utils import configure_logging, get_logger
+
+logger = get_logger(__name__)
 
 
 # ===========================================================================
@@ -286,6 +288,7 @@ def compute_prioritization_metrics_by_rule(
 # ===========================================================================
 
 if __name__ == "__main__":
+    configure_logging()
     np.random.seed(42)
     n = 643
     rules = [f"R{i}" for i in range(1, 11)]
@@ -335,8 +338,8 @@ if __name__ == "__main__":
         severity_col="severity_score",
     )
 
-    print("=== Métricas de priorización RRF por regla ===")
-    print(metrics_df.to_string(index=False))
+    logger.info("=== Métricas de priorización RRF por regla ===")
+    logger.info("%s", metrics_df.to_string(index=False))
 
     # Curva de ganancia agregada
     y_all = df_ranked["label"].values
@@ -345,5 +348,10 @@ if __name__ == "__main__":
     g10 = compute_gain_at_k(y_all, rrf_all, 0.10)
     g20 = compute_gain_at_k(y_all, rrf_all, 0.20)
     lift10 = compute_lift_at_k(y_all, rrf_all, 0.10)
-    print(f"\nG@10% = {g10*100:.1f}%  |  G@20% = {g20*100:.1f}%  |  Lift@10% = {lift10:.2f}X")
-    print("(Resultados reportados en la tesis: G@10%=58.6%, G@20%=99.2%, Lift@10%=5.86X)")
+    logger.info(
+        "G@10%% = %.1f%%  |  G@20%% = %.1f%%  |  Lift@10%% = %.2fX",
+        g10 * 100,
+        g20 * 100,
+        lift10,
+    )
+    logger.info("(Resultados reportados en la tesis: G@10%%=58.6%%, G@20%%=99.2%%, Lift@10%%=5.86X)")

@@ -1,4 +1,6 @@
+credentials.py
 # Byte-compiled / optimized / DLL files
+
 __pycache__/
 *.py[codz]
 *$py.class
@@ -216,3 +218,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local/generated project artifacts
+.DS_Store
+data/
+checkpoints/
+runs/
+*.wav
+*.rttm

@@ -1,0 +1,36 @@
+
+------------------------------------------------------------
+BLOQUE 6: POLÍTICA DE REINTENTOS
+------------------------------------------------------------
+- Si la respuesta no cumple el esquema JSON, el sistema
+  reintentará automáticamente hasta 2 veces.
+- Si persiste el error tras 2 reintentos, el par se remite
+  a revisión humana (escalated_to_human = true).
+- Las 10 evaluaciones de reglas por llamada se ejecutan
+  en paralelo; la latencia no es aditiva.
+
+------------------------------------------------------------
+BLOQUE 7: GUÍA DE VEREDICTOS
+------------------------------------------------------------
+INFRACTION:
+  - Existe al menos un fragmento de alta confianza del asesor
+    que contradice de forma directa y verificable la regla.
+  - La evidencia es suficiente para sustentar la infracción
+    sin necesidad de inferencia.
+
+NO_INFRACTION:
+  - No existe evidencia en los fragmentos recuperados de que
+    el asesor haya incumplido la regla.
+  - La ausencia de evidencia se interpreta como cumplimiento
+    cuando la cobertura de contexto es suficiente.
+
+INCONCLUSIVE:
+  - La evidencia es ambigua, contradictoria o incompleta.
+  - Los únicos fragmentos relevantes tienen baja confianza ASR.
+  - No hay fragmentos del asesor suficientemente relacionados
+    con la regla evaluada.
+  - Usar este veredicto activa revisión humana prioritaria.
+
+============================================================
+FIN DE LA PLANTILLA
+============================================================

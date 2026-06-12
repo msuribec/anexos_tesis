@@ -1,6 +1,4 @@
 """
-metrics_asr.py
-==============
 Cálculo de WER, FTWER y DER para el pipeline de transcripción
 y diarización de banca privada colombiana.
 
@@ -21,6 +19,10 @@ from typing import Sequence
 
 import numpy as np
 import pandas as pd
+
+from logging_utils import configure_logging, get_logger
+
+logger = get_logger(__name__)
 
 # ---------------------------------------------------------------------------
 # Dependencia: jiwer para alineación de Levenshtein (WER base)
@@ -347,6 +349,7 @@ def _normalize_text(text: str) -> str:
 # ===========================================================================
 
 if __name__ == "__main__":
+    configure_logging()
     # --- WER ---
     refs = [
         "el producto tiene una rentabilidad esperada del ocho por ciento anual",
@@ -359,14 +362,19 @@ if __name__ == "__main__":
 
     wer = compute_wer(refs, hyps)
     wer_detail = compute_wer(refs, hyps, return_counts=True)
-    print(f"WER: {wer:.4f} ({wer*100:.1f}%)")
-    print(f"  S={wer_detail['S']}, D={wer_detail['D']}, "
-          f"I={wer_detail['I']}, N={wer_detail['N']}")
+    logger.info("WER: %.4f (%.1f%%)", wer, wer * 100)
+    logger.info(
+        "  S=%s, D=%s, I=%s, N=%s",
+        wer_detail["S"],
+        wer_detail["D"],
+        wer_detail["I"],
+        wer_detail["N"],
+    )
 
     # --- FTWER ---
     lexicon = lexicon_financiero()
     ftwer = compute_ftwer(refs, hyps, lexicon)
-    print(f"FTWER: {ftwer:.4f} ({ftwer*100:.1f}%)")
+    logger.info("FTWER: %.4f (%.1f%%)", ftwer, ftwer * 100)
 
     # --- DER (versión simplificada sobre segmentos) ---
     ref_segs = [
@@ -380,8 +388,11 @@ if __name__ == "__main__":
         {"t_start": 10.2, "t_end": 18.1, "speaker": "ASESOR"},
     ]
     der_result = compute_der_from_segments(ref_segs, hyp_segs)
-    print(f"\nDER: {der_result['der']:.4f} ({der_result['der']*100:.1f}%)")
-    print(f"  FA={der_result['false_alarm_rate']*100:.1f}%  "
-          f"MISS={der_result['missed_speech_rate']*100:.1f}%  "
-          f"CONF={der_result['speaker_confusion_rate']*100:.1f}%")
-    print(f"  t_ref={der_result['total_ref_time_s']:.1f}s")
+    logger.info("DER: %.4f (%.1f%%)", der_result["der"], der_result["der"] * 100)
+    logger.info(
+        "  FA=%.1f%%  MISS=%.1f%%  CONF=%.1f%%",
+        der_result["false_alarm_rate"] * 100,
+        der_result["missed_speech_rate"] * 100,
+        der_result["speaker_confusion_rate"] * 100,
+    )
+    logger.info("  t_ref=%.1fs", der_result["total_ref_time_s"])

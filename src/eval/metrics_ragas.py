@@ -1,6 +1,4 @@
 """
-metrics_ragas.py
-================
 Cálculo de métricas RAGAS (Cobertura de Contexto y Fidelidad)
 y puntuación de severidad G-Eval para el pipeline de cumplimiento
 normativo en banca privada colombiana.
@@ -27,6 +25,10 @@ from typing import Sequence
 
 import numpy as np
 import pandas as pd
+
+from logging_utils import configure_logging, get_logger
+
+logger = get_logger(__name__)
 
 
 # ===========================================================================
@@ -357,31 +359,45 @@ def _call_llm(
 # ===========================================================================
 
 if __name__ == "__main__":
+    configure_logging()
     # Demostración de cálculo de CC y F usando datos sintéticos
     # con cálculo manual (sin LLM)
 
-    print("=== Ejemplo de cálculo RAGAS (sintético, sin LLM) ===\n")
+    logger.info("=== Ejemplo de cálculo RAGAS (sintético, sin LLM) ===")
 
     # CC sintético: 5 oraciones de referencia, 4 cubiertas
     n_sentences = 5
     n_covered = 4
     cc = n_covered / n_sentences
-    print(f"Cobertura de Contexto (CC): {cc:.2f}  ({n_covered}/{n_sentences} oraciones)")
+    logger.info(
+        "Cobertura de Contexto (CC): %.2f  (%s/%s oraciones)",
+        cc,
+        n_covered,
+        n_sentences,
+    )
 
     # F sintético: 6 afirmaciones atómicas, 5 sustentadas
     n_claims = 6
     n_supported = 5
     f = n_supported / n_claims
-    print(f"Fidelidad (F):              {f:.2f}  ({n_supported}/{n_claims} afirmaciones)")
+    logger.info(
+        "Fidelidad (F):              %.2f  (%s/%s afirmaciones)",
+        f,
+        n_supported,
+        n_claims,
+    )
 
     # G-Eval sintético: distribución sobre {1,...,5}
     logits = np.array([-1.2, -0.3, 0.5, 1.8, 0.9])  # scores brutos
     probs = np.exp(logits - logits.max())
     probs /= probs.sum()
     severity = float(np.dot(np.arange(1, 6), probs))
-    print(f"Severidad G-Eval:           {severity:.2f}  "
-          f"(distribución: {np.round(probs, 3)})")
+    logger.info(
+        "Severidad G-Eval:           %.2f  (distribución: %s)",
+        severity,
+        np.round(probs, 3),
+    )
 
-    print("\nResultados de la tesis (mediana sobre conjunto de prueba):")
-    print("  CC mediana = 0.87")
-    print("  F  mediana = 0.84")
+    logger.info("Resultados de la tesis (mediana sobre conjunto de prueba):")
+    logger.info("  CC mediana = 0.87")
+    logger.info("  F  mediana = 0.84")

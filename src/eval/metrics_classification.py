@@ -1,6 +1,4 @@
 """
-metrics_classification.py
-=========================
 Métricas de clasificación binaria para detección de infracciones
 regulatorias, desagregadas por regla (R1–R10) y en agregado.
 
@@ -34,6 +32,10 @@ from sklearn.metrics import (
     roc_auc_score,
     confusion_matrix,
 )
+
+from logging_utils import configure_logging, get_logger
+
+logger = get_logger(__name__)
 
 
 # ===========================================================================
@@ -310,6 +312,7 @@ def compute_kappa_by_rule(
 # ===========================================================================
 
 if __name__ == "__main__":
+    configure_logging()
     np.random.seed(42)
     n = 643
     n_rules = 10
@@ -332,17 +335,20 @@ if __name__ == "__main__":
 
     df = pd.DataFrame(records)
     metrics_df = compute_metrics_by_rule(df)
-    print("=== Métricas de clasificación por regla ===")
+    logger.info("=== Métricas de clasificación por regla ===")
     cols = ["rule_id", "n_infractions", "f1_macro", "recall",
             "precision", "specificity", "balanced_accuracy"]
-    print(metrics_df[[c for c in cols if c in metrics_df.columns]].to_string(index=False))
+    logger.info("%s", metrics_df[[c for c in cols if c in metrics_df.columns]].to_string(index=False))
 
     # --- Cohen's Kappa ---
     y1 = np.random.binomial(1, 0.17, 500)
     y2 = np.where(np.random.rand(500) < 0.05, 1 - y1, y1)  # ~5% discordancia
     kappa_result = compute_cohen_kappa(y1, y2, random_state=42)
-    print(f"\n=== Cohen's κ (global) ===")
-    print(f"  κ = {kappa_result['kappa']:.3f}  "
-          f"P_o = {kappa_result['observed_agreement']:.3f}  "
-          f"IC 95% = [{kappa_result['bootstrap_ci'][0]:.3f}, "
-          f"{kappa_result['bootstrap_ci'][1]:.3f}]")
+    logger.info("=== Cohen's κ (global) ===")
+    logger.info(
+        "  κ = %.3f  P_o = %.3f  IC 95%% = [%.3f, %.3f]",
+        kappa_result["kappa"],
+        kappa_result["observed_agreement"],
+        kappa_result["bootstrap_ci"][0],
+        kappa_result["bootstrap_ci"][1],
+    )
