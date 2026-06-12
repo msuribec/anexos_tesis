@@ -1,0 +1,10 @@
+{
+  "call_id": "call_001",
+  "input_path": "data/asr_demo/audio/call_001.wav",
+  "output_path": "data/preprocessed/call_001.wav",
+  "sample_rate_hz": 16000,
+  "channels": 1,
+  "loudness_standard": "EBU R128",
+  "estimated_snr_db": 39.02,
+  "noise_reduction_applied": false
+}

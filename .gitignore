@@ -221,7 +221,6 @@ __marimo__/
 
 # Local/generated project artifacts
 .DS_Store
-data/
 checkpoints/
 runs/
 *.wav
