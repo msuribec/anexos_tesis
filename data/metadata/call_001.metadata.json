@@ -1,0 +1,28 @@
+{
+  "call_id": "call_001",
+  "direction": "Outbound",
+  "caller_id": "advisor_laura_001",
+  "callee_id": "client_andres_001",
+  "channel": "phone",
+  "language": "es-CO",
+  "country": "CO",
+  "business_line": "private_banking",
+  "call_type": "investment_advisory",
+  "advisor_name": "Laura",
+  "client_name": "Andres",
+  "relationship_segment": "banca_privada",
+  "topic": "international equity allocation, ETFs, individual stocks, FX exposure, and portfolio rebalancing",
+  "product_scope": [
+    "international_equities",
+    "ETFs",
+    "individual_stocks",
+    "local_fixed_income",
+    "CDT",
+    "cash_equivalents"
+  ],
+  "jurisdiction": "Colombia",
+  "recording_consent": true,
+  "source_audio_path": "data/asr_demo/audio/call_001.wav",
+  "preprocessed_audio_path": "data/preprocessed/call_001.wav",
+  "notes": "Synthetic demo metadata inferred from the call_001 transcript and aligned speaker turns. SPEAKER_00 appears to be the advisor and SPEAKER_01 appears to be the client."
+}
