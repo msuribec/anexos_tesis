@@ -20,12 +20,6 @@ Cada línea del manifiesto es un objeto JSON con:
 
 ## Preparación
 
-Instala el proyecto con las dependencias de ASR:
-
-```bash
-uv pip install -e '.[asr]'
-```
-
 El cargador de fine-tuning decodifica los WAV con `soundfile` y usa
 `torchaudio` solo para remuestrear si la frecuencia de muestreo no coincide con
 16 kHz. Esto evita depender de `datasets.Audio`/TorchCodec para el demo.

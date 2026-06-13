@@ -39,6 +39,96 @@ src/eval/                   Métricas ASR, clasificación, RAGAS, severidad y RR
 src/config.py               Carga centralizada de configs y semillas
 ```
 
+## Mapa de archivos → arquitectura de la tesis (Fig. de §5)
+
+
+
+| Módulo | Paso | Componente en la tesis |
+|---|---|---|
+| `src.config` | — | Carga de hiperparámetros (Anexos B–E) + fijación de semillas |
+| `src.asr.finetune_whisper_lora` | **Ajuste fino** | Whisper large-v3 + LoRA (Anexo B) |
+| `src.asr.preprocess` | ASR-1 | Preprocesamiento: VAD · EBU R128 · 16 kHz (Anexo C) |
+| `src.asr.diarize` | ASR-2 | Diarización Pyannote 3.1 (Anexo C) |
+| `src.asr.transcribe` | ASR-3 | ASR Whisper large-v3 + LoRA (WhisperX) |
+| `src.asr.align` | ASR-4 | Alineación forzada wav2vec2 + confianza por palabra |
+| `src.asr.assign_roles` | ASR-5 | Asignación de roles (Nova Pro) → **Gold JSON** |
+| `src.rag.chunk` | RAG-1 | Fragmentación + cabeceras contextuales (Anexo D) |
+| `src.rag.embed_index` | RAG-2 | Embedding Cohere v3 + índice HNSW OpenSearch (Anexo D) |
+| `src.rag.hybrid_search` | RAG-3 | Búsqueda híbrida BM25 + densa (Anexo E) |
+| `src.rag.rerank` | RAG-4 | Reranking cross-encoder (Anexo E) |
+| `src.rag.adjudicate` | RAG-5 | Adjudicación Claude Sonnet 4.6 (Anexo E) |
+| `src.eval.severity_geval` | Eval | Severidad G-Eval, Llama 3.1 70B (Ecuación 16) |
+
+Las métricas viven en `src.eval.metrics_*` y se invocan desde
+`src.pipeline.run_pipeline`.
+
+
+## Hiperparámetros (Anexos B, C, D, E)
+
+### Ajuste fino ASR — LoRA (Anexo B / Tabla A1)
+
+| Hiperparámetro | Valor |
+|---|---|
+| Rango LoRA `r` | 16 |
+| Capas LoRA | Decoder: autoatención (Q,V) + atención cruzada (Q,V) |
+| Parámetros entrenables | ≈ 5,24 M |
+| Optimizador | AdamW |
+| Tasa de aprendizaje inicial `η₀` | 5 × 10⁻⁵ |
+| Calentamiento (warmup) | 250 iteraciones, lineal |
+| Decaimiento del LR | Coseno |
+| Tamaño de lote | 8 |
+| Frecuencia de evaluación | Cada 50 pasos |
+| Parada temprana | 5 evaluaciones sin mejora en WER |
+| Función de pérdida | Entropía cruzada por token |
+| Criterio de checkpoint | Menor WER en validación |
+
+### Preprocesamiento y diarización (Anexo C / Tabla A2)
+
+| Hiperparámetro | Valor |
+|---|---|
+| Frecuencia de muestreo objetivo | 16 kHz (mono) |
+| Norma de volumen | EBU R128 |
+| Resolución temporal del VAD | 10 ms |
+| Umbral SNR para reducción de ruido | 15 dB |
+| Rango de número de hablantes | [2, 4] |
+
+### Fragmentación e indexación (Anexo D / Tabla A3)
+
+| Hiperparámetro | Valor |
+|---|---|
+| Tamaño máximo de fragmento | 220 palabras |
+| Silencio mínimo para nuevo fragmento | 30 s |
+| Tamaño mínimo de fragmento (fusión) | 15 palabras |
+| Dimensión embedding (Cohere v3) | 1.024 |
+| HNSW `m` | 16 |
+| HNSW `ef_construction` | 128 |
+
+### Pipeline RAG y evaluación (Anexo E / Tabla A4)
+
+| Hiperparámetro | Valor |
+|---|---|
+| Peso BM25 en búsqueda híbrida `α` | 0,54 |
+| Candidatos recuperados por método `k'` | 20 |
+| Candidatos finales tras reranking `k` | 5 |
+| Constante de suavizado RRF `k_RRF` | 60 |
+| Temperatura LLM adjudicación | 0 |
+| Reintentos por error de esquema | 2 |
+| Escala de severidad G-Eval `S_max` | 5 |
+
+## Modelos y servicios
+
+| Función | Modelo |
+|---|---|
+| ASR | `openai/whisper-large-v3` + LoRA (WhisperX) |
+| Alineación forzada | wav2vec2 |
+| Diarización / VAD | `pyannote/speaker-diarization-3.1` / `pyannote/segmentation-3.0` |
+| Embedding | `cohere.embed-multilingual-v3` (Bedrock) |
+| Roles + resumen | `amazon.nova-pro-v1:0` (Bedrock, T=0) |
+| Adjudicación | `claude-sonnet-4-6` (T=0) |
+| Severidad (G-Eval) | `meta.llama3-1-70b-instruct-v1:0` (Bedrock) |
+
+
+
 ## Requisitos
 
 - Python 3.10 o superior.
@@ -52,6 +142,8 @@ src/config.py               Carga centralizada de configs y semillas
 
 El primer uso de ASR puede descargar modelos pesados como
 `openai/whisper-large-v3`, WhisperX/faster-whisper y modelos de alineación.
+
+
 
 ## Instalación
 
@@ -74,6 +166,7 @@ Verificación rápida de configuración:
 ```bash
 .venv/bin/python -m src.config
 ```
+
 
 ## Cómo correr la demo
 
@@ -259,8 +352,7 @@ metodológica.
 
 
 Para más detalle del ajuste fino ASR, consulta
-[`docs/asr_finetune_demo.md`](docs/asr_finetune_demo.md). Para una descripción
-larga de la arquitectura, consulta [`docs/pipeline.md`](docs/pipeline.md).
+[`docs/asr_finetune_demo.md`](docs/asr_finetune_demo.md). 
 
 ## Ejecución de `demos/demos_asr.py`
 
