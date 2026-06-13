@@ -9,10 +9,6 @@ Implementa:
   - Curva de Lift (Lift@k%) por regla.
   - AUROC sobre puntuaciones de severidad.
 
-Fuente metodológica:
-  Uribe Cano, M.S. (2026). Universidad EAFIT. §3.8.3 y §5.5.
-  Cormack et al. (2009). RRF. ACM SIGIR.
-
 Dependencias:
   pip install pandas>=2.2.0 numpy>=1.26.0 scikit-learn>=1.4.0
 """
@@ -25,7 +21,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
 
-from logging_utils import configure_logging, get_logger
+from src.logging_utils import configure_logging, get_logger
 
 logger = get_logger(__name__)
 

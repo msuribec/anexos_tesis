@@ -41,7 +41,7 @@ Verificación del conteo de parámetros (coincide con la tesis):
 Dependencias:
   pip install torch>=2.2.0 transformers>=4.40.0 peft>=0.11.0 \
               accelerate>=0.30.0 datasets>=2.18.0 jiwer>=3.0.0 \
-              torchaudio>=2.2.0 evaluate>=0.4.0
+              torchaudio>=2.2.0 soundfile>=0.12.1
 
 Uso:
   python -m anexos_tesis.asr.finetune_whisper_lora \
@@ -58,6 +58,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+import soundfile as sf
+import torch
+import torchaudio
 # Configuración y semillas (única fuente de verdad de hiperparámetros)
 from src.config import (
     ASRTrainingConfig,
@@ -65,11 +69,8 @@ from src.config import (
     set_global_seeds,
     lexicon_financiero,
 )
-import torch  # noqa: F401  (requerido por datasets/torchaudio backend)
-import torchaudio
-from datasets import Audio, Dataset
+from datasets import Dataset
 from src.logging_utils import configure_logging, get_logger
-import torch
 from transformers import (
     WhisperForConditionalGeneration,
     WhisperProcessor,
@@ -114,6 +115,38 @@ def load_manifest(path: str | Path) -> list[dict[str, Any]]:
     return rows
 
 
+def load_audio_array(
+    audio_path: str | Path,
+    target_sample_rate: int = 16000,
+) -> dict[str, Any]:
+    """
+    Carga audio en memoria sin `datasets.Audio` para evitar depender de
+    TorchCodec/FFmpeg en el paso de fine-tuning.
+    """
+    path = Path(audio_path)
+    if not path.is_file():
+        raise FileNotFoundError(f"No se encontro el audio del manifiesto: {path}")
+
+    samples, sample_rate = sf.read(str(path), dtype="float32", always_2d=True)
+    if samples.size == 0:
+        raise ValueError(f"Audio vacio en el manifiesto: {path}")
+
+    mono = samples.mean(axis=1)
+    if int(sample_rate) != int(target_sample_rate):
+        waveform = torch.from_numpy(mono.copy()).unsqueeze(0)
+        mono = torchaudio.functional.resample(
+            waveform,
+            orig_freq=int(sample_rate),
+            new_freq=int(target_sample_rate),
+        ).squeeze(0).numpy()
+        sample_rate = target_sample_rate
+
+    return {
+        "array": mono.astype(np.float32, copy=False),
+        "sampling_rate": int(sample_rate),
+    }
+
+
 def build_hf_dataset(
     manifest_rows: list[dict[str, Any]],
     processor,
@@ -129,14 +162,15 @@ def build_hf_dataset(
 
 
     ds = Dataset.from_list(manifest_rows)
-    # Decodificación perezosa del audio a la frecuencia objetivo (16 kHz)
-    ds = ds.cast_column("audio_path", Audio(sampling_rate=target_sample_rate))
 
     feature_extractor = processor.feature_extractor
     tokenizer = processor.tokenizer
 
     def _prepare(example: dict[str, Any]) -> dict[str, Any]:
-        audio = example["audio_path"]
+        audio = load_audio_array(
+            example["audio_path"],
+            target_sample_rate=target_sample_rate,
+        )
         # Espectrograma log-mel (entrada del codificador)
         example["input_features"] = feature_extractor(
             audio["array"], sampling_rate=audio["sampling_rate"]
@@ -145,7 +179,7 @@ def build_hf_dataset(
         example["labels"] = tokenizer(example["text"]).input_ids
         return example
 
-    ds = ds.map(_prepare, remove_columns=ds.column_names, num_proc=1)
+    ds = ds.map(_prepare, remove_columns=ds.column_names)
     return ds
 
 
@@ -250,15 +284,15 @@ def count_trainable_parameters(model) -> tuple[int, int]:
     return trainable, total
 
 
-def expected_lora_param_count(rank: int) -> int:
+def prepare_for_lora_gradient_checkpointing(model) -> None:
     """
-    Conteo teórico de parámetros LoRA según la arquitectura de Whisper large-v3.
+    Evita que gradient checkpointing corte el grafo cuando el modelo base esta
+    congelado y solo los adaptadores LoRA tienen gradiente.
+    """
+    model.config.use_cache = False
+    if hasattr(model, "enable_input_require_grads"):
+        model.enable_input_require_grads()
 
-    L·4·(2·r·d) = 32·4·(2·r·1280)
-    """
-    per_matrix = 2 * rank * WHISPER_LARGE_V3_D_MODEL
-    matrices = WHISPER_LARGE_V3_DECODER_LAYERS * 4   # self Q, self V, cross Q, cross V
-    return matrices * per_matrix
 
 
 # ===========================================================================
@@ -347,19 +381,18 @@ def finetune(
         lora_cfg.rank,
     )
     model, target_modules = attach_lora_adapters(model, lora_cfg)
+    prepare_for_lora_gradient_checkpointing(model)
 
     trainable, total = count_trainable_parameters(model)
-    expected = expected_lora_param_count(lora_cfg.rank)
     logger.info(
         "      Módulos adaptados : %s (%s capas × 4 matrices Q,V self+cross)",
         len(target_modules),
         WHISPER_LARGE_V3_DECODER_LAYERS,
     )
     logger.info(
-        "      Parámetros entrenables : %s (~%.2f M)  | teórico: %s",
+        "      Parámetros entrenables : %s (~%.2f M)",
         f"{trainable:,}",
         trainable / 1e6,
-        f"{expected:,}",
     )
     logger.info(
         "      Parámetros totales     : %s (~%.3f B)  | %%entrenable: %.3f%%",
@@ -385,6 +418,7 @@ def finetune(
         decoder_start_token_id=model.config.decoder_start_token_id,
     )
     compute_metrics = build_compute_metrics(processor)
+    run_final_eval = max_steps >= train_cfg.evaluation_frequency_steps
 
     logger.info("[4/6] Configurando Seq2SeqTrainer (Anexo B)")
     training_args = Seq2SeqTrainingArguments(
@@ -411,7 +445,8 @@ def finetune(
         optim="adamw_torch",
         fp16=torch.cuda.is_available(),
         gradient_checkpointing=True,
-        report_to=["tensorboard"],
+        gradient_checkpointing_kwargs={"use_reentrant": False},
+        report_to=[],
         seed=seed,
         data_seed=seed,
         remove_unused_columns=False,                              # requerido por PEFT
@@ -425,7 +460,7 @@ def finetune(
         eval_dataset=val_ds,
         data_collator=data_collator,
         compute_metrics=compute_metrics,
-        tokenizer=processor.feature_extractor,
+        processing_class=processor.feature_extractor,
         callbacks=[
             # Parada temprana: 5 evaluaciones consecutivas sin mejora en WER
             EarlyStoppingCallback(
@@ -438,7 +473,6 @@ def finetune(
         "[5/6] Entrenando (parada temprana = %s eval. sin mejora en WER)",
         train_cfg.early_stopping_patience,
     )
-    model.config.use_cache = False  # incompatible con gradient checkpointing
     train_result = trainer.train()
 
     logger.info("[6/6] Guardando mejor checkpoint (menor WER en validación)")
@@ -447,8 +481,16 @@ def finetune(
     trainer.model.save_pretrained(best_dir)
     processor.save_pretrained(best_dir)
 
-    eval_metrics = trainer.evaluate()
-    best_wer = eval_metrics.get("eval_wer", float("nan"))
+    if run_final_eval:
+        eval_metrics = trainer.evaluate()
+        best_wer = eval_metrics.get("eval_wer", float("nan"))
+    else:
+        logger.info(
+            "Saltando evaluación final generativa: max_steps=%s < eval_steps=%s",
+            max_steps,
+            train_cfg.evaluation_frequency_steps,
+        )
+        best_wer = None
 
     summary = {
         "base_model": train_cfg.base_model,
@@ -473,7 +515,10 @@ def finetune(
     with open(output_dir / "finetune_summary.json", "w", encoding="utf-8") as f:
         json.dump(summary, f, ensure_ascii=False, indent=2)
 
-    logger.info("Ajuste fino completado. Mejor WER validación = %.4f", best_wer)
+    if best_wer is None:
+        logger.info("Ajuste fino completado sin WER final (corrida de humo).")
+    else:
+        logger.info("Ajuste fino completado. Mejor WER validación = %.4f", best_wer)
     logger.info("Adaptador LoRA guardado en: %s", best_dir)
     return summary
 

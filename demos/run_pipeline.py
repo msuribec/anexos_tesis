@@ -39,15 +39,15 @@ import json
 from pathlib import Path
 from typing import Any
 
-from config import (
+from src.config import (
     AdjudicationConfig,
     EvaluationConfig,
     RetrievalConfig,
     get_config,
     set_global_seeds,
 )
-from logging_utils import configure_logging, get_logger
-from asr.device import DEFAULT_DEVICE
+from src.logging_utils import configure_logging, get_logger
+from src.asr.device import DEFAULT_DEVICE
 
 logger = get_logger(__name__)
 
@@ -81,7 +81,7 @@ class PipelineOrchestrator:
 
         self.opensearch_client = None
         if opensearch_host:
-            from rag.embed_index import EmbedIndexer
+            from src.rag.embed_index import EmbedIndexer
             self.opensearch_client = EmbedIndexer.make_opensearch_client(
                 opensearch_host, region_name=region_name
             )
@@ -101,11 +101,11 @@ class PipelineOrchestrator:
         `call` requiere: call_id, audio_path (WAV original), direction, caller_id,
         callee_id.
         """
-        from asr.preprocess import AudioPreprocessor
-        from asr.diarize import SpeakerDiarizer
-        from asr.transcribe import WhisperTranscriber
-        from asr.align import ForcedAligner
-        from asr.assign_roles import RoleAssigner
+        from src.asr.preprocess import AudioPreprocessor
+        from src.asr.diarize import SpeakerDiarizer
+        from src.asr.transcribe import WhisperTranscriber
+        from src.asr.align import ForcedAligner
+        from src.asr.assign_roles import RoleAssigner
 
         call_id = call["call_id"]
         d = self.output_dir
@@ -149,12 +149,12 @@ class PipelineOrchestrator:
         Ejecuta el pipeline RAG para una llamada: fragmenta, indexa, recupera,
         reordena y adjudica las 10 reglas. Anota la severidad G-Eval.
         """
-        from rag.chunk import TranscriptChunker
-        from rag.embed_index import EmbedIndexer
-        from rag.hybrid_search import HybridSearcher
-        from rag.rerank import Reranker
-        from rag.adjudicate import CallAdjudicator
-        from eval.severity_geval import SeverityEvaluator
+        from src.rag.chunk import TranscriptChunker
+        from src.rag.embed_index import EmbedIndexer
+        from src.rag.hybrid_search import HybridSearcher
+        from src.rag.rerank import Reranker
+        from src.rag.adjudicate import CallAdjudicator
+        from src.eval.severity_geval import SeverityEvaluator
 
         call_id = gold["call_id"]
         retrieval_cfg = RetrievalConfig.from_yaml()
@@ -215,7 +215,7 @@ class PipelineOrchestrator:
           - clasificación por regla (si hay ground truth)
         """
         import pandas as pd
-        from eval.metrics_rrf import (
+        from src.eval.metrics_rrf import (
             compute_prioritization_metrics_by_rule,
             rank_by_rrf,
         )
@@ -258,7 +258,7 @@ class PipelineOrchestrator:
             prioritization.to_csv(output_dir / "prioritization_by_rule.csv", index=False)
             summary["prioritization_csv"] = str(output_dir / "prioritization_by_rule.csv")
 
-            from eval.metrics_classification import compute_metrics_by_rule
+            from src.eval.metrics_classification import compute_metrics_by_rule
             clf = compute_metrics_by_rule(
                 df_rrf, rule_col="rule_id", true_col="label",
                 pred_col="verdict_binary", score_col="severity_score",
@@ -348,7 +348,3 @@ def main() -> None:
         hf_token=args.hf_token,
     )
     orchestrator.run(calls, rules, ground_truth)
-
-
-if __name__ == "__main__":
-    main()

@@ -32,9 +32,9 @@ from typing import Any
 
 import numpy as np
 
-from config import IndexingConfig, RetrievalConfig
-from logging_utils import configure_logging, get_logger
-from rag.embed_index import INDEX_NAME, COHERE_INPUT_TYPE_QUERY, EmbedIndexer
+from src.config import IndexingConfig, RetrievalConfig
+from src.logging_utils import configure_logging, get_logger
+from src.rag.embed_index import INDEX_NAME, COHERE_INPUT_TYPE_QUERY, EmbedIndexer
 
 logger = get_logger(__name__)
 
@@ -208,27 +208,3 @@ class HybridSearcher:
             self._attach_source_text(candidates, index_name)
 
         return candidates
-
-
-if __name__ == "__main__":
-    # Demostración de la combinación híbrida con puntuaciones sintéticas
-    # (no requiere conexión a OpenSearch).
-    configure_logging()
-    cfg = RetrievalConfig.from_yaml()
-    logger.info("α (peso BM25) = %s | k' = %s", cfg.hybrid_alpha, cfg.candidates_per_method)
-
-    bm25 = {"c1": 14.2, "c2": 9.1, "c3": 3.5}
-    dense = {"c1": 0.81, "c2": 0.88, "c4": 0.62}
-
-    bm25_n = HybridSearcher._minmax_normalize(bm25)
-    dense_n = HybridSearcher._minmax_normalize(dense)
-    alpha = cfg.hybrid_alpha
-    for cid in sorted(set(bm25_n) | set(dense_n)):
-        s = alpha * bm25_n.get(cid, 0.0) + (1 - alpha) * dense_n.get(cid, 0.0)
-        logger.info(
-            "  %s: bm25_n=%.2f dense_n=%.2f -> s_hybrid=%.4f",
-            cid,
-            bm25_n.get(cid, 0),
-            dense_n.get(cid, 0),
-            s,
-        )

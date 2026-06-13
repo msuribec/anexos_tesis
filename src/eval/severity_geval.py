@@ -38,7 +38,7 @@ from typing import Any
 import numpy as np
 
 from config import EvaluationConfig
-from logging_utils import configure_logging, get_logger
+from src.logging_utils import configure_logging, get_logger
 
 logger = get_logger(__name__)
 

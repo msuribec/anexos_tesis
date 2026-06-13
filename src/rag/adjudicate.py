@@ -37,8 +37,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from config import AdjudicationConfig, ARTIFACTS_DIR
-from logging_utils import configure_logging, get_logger
+from src.config import AdjudicationConfig, ARTIFACTS_DIR
+from src.logging_utils import configure_logging, get_logger
 
 logger = get_logger(__name__)
 

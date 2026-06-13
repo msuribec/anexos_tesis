@@ -33,7 +33,7 @@ from sklearn.metrics import (
     confusion_matrix,
 )
 
-from logging_utils import configure_logging, get_logger
+from src.logging_utils import configure_logging, get_logger
 
 logger = get_logger(__name__)
 

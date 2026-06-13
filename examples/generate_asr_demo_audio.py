@@ -1,7 +1,7 @@
 """Generate tiny deterministic WAV fixtures for ASR fine-tuning manifests.
 
-The generated audio is only meant to make the demo manifests decodable by
-`datasets.Audio`. It is synthetic tone audio and is not valid training data.
+The generated audio is only meant to make the demo manifests decodable by the
+fine-tuning loader. It is synthetic tone audio and is not valid training data.
 """
 
 from __future__ import annotations

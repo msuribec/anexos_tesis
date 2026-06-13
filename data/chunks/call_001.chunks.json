@@ -1,0 +1,1377 @@
+{
+  "call_id": "call_001",
+  "resumen_global": "El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.",
+  "n_chunks": 81,
+  "chunks": [
+    {
+      "chunk_id": "call_001-chunk-0000",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 0.591,
+      "t_end_s": 3.493,
+      "confidence_min": 0.444,
+      "low_confidence": false,
+      "text": "Hola, Andrés. ¿Cómo vas? ¿Todo bien por Medellín?",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 0s-3s | conf:0.44]\n[CONTEXTO | turno cliente anterior] (sin turno previo)\nHola, Andrés. ¿Cómo vas? ¿Todo bien por Medellín?",
+      "source_segment_ids": [
+        "call_001-seg-0000",
+        "call_001-seg-0001",
+        "call_001-seg-0002"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0001",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 4.214,
+      "t_end_s": 10.638,
+      "confidence_min": 0.756,
+      "low_confidence": false,
+      "text": "Hola, Laura. Sí, todo bien. Un poco de lluvia por el poblado, pero normal. ¿Tú cómo vas?",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 4s-10s | conf:0.76]\n[CONTEXTO | turno cliente anterior] (sin turno previo)\nHola, Laura. Sí, todo bien. Un poco de lluvia por el poblado, pero normal. ¿Tú cómo vas?",
+      "source_segment_ids": [
+        "call_001-seg-0003",
+        "call_001-seg-0004",
+        "call_001-seg-0005",
+        "call_001-seg-0006"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0002",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 11.498,
+      "t_end_s": 28.069,
+      "confidence_min": 0.003,
+      "low_confidence": false,
+      "text": "Bien también. Gracias. Vi el correo que me mandaste con la idea de aumentar la posición en acciones. También revisé el portafolio que tenemos actualmente, liquidez, cdt, fondo de renta fija local y la pequeña exposición que ya tienes en Renta Variable Internacional.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 11s-28s | conf:0.00]\n[CONTEXTO | turno cliente anterior] Hola, Laura. Sí, todo bien. Un poco de lluvia por el poblado, pero normal. ¿Tú cómo vas?\nBien también. Gracias. Vi el correo que me mandaste con la idea de aumentar la posición en acciones. También revisé el portafolio que tenemos actualmente, liquidez, cdt, fondo de renta fija local y la pequeña exposición que ya tienes en Renta Variable Internacional.",
+      "source_segment_ids": [
+        "call_001-seg-0007",
+        "call_001-seg-0008",
+        "call_001-seg-0009",
+        "call_001-seg-0010"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0003",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 28.752,
+      "t_end_s": 44.335,
+      "confidence_min": 0.0,
+      "low_confidence": false,
+      "text": "Sí, justamente quería hablar de eso. Siento que tengo demasiada plata quieta en instrumentos conservadores. Sé que la tasa de los CDT ha estado interesante, pero quiero empezar a asumir un poco más de riesgo para buscar mayor rentabilidad en el largo plazo.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 28s-44s | conf:0.00]\n[CONTEXTO | turno cliente anterior] Hola, Laura. Sí, todo bien. Un poco de lluvia por el poblado, pero normal. ¿Tú cómo vas?\nSí, justamente quería hablar de eso. Siento que tengo demasiada plata quieta en instrumentos conservadores. Sé que la tasa de los CDT ha estado interesante, pero quiero empezar a asumir un poco más de riesgo para buscar mayor rentabilidad en el largo plazo.",
+      "source_segment_ids": [
+        "call_001-seg-0011",
+        "call_001-seg-0012",
+        "call_001-seg-0013"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0004",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 45.342,
+      "t_end_s": 64.137,
+      "confidence_min": 0.495,
+      "low_confidence": false,
+      "text": "Tiene sentido plantearlo, sobre todo porque tu horizonte de inversión sigue siendo de 5 a 7 años. Pero antes de aumentar exposición a renta variable, revisemos tres cosas. Perfil de riesgo, asset allocation y timing de entrada. No quiero que tomemos la decisión solo porque el mercado viene subiendo.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 45s-64s | conf:0.49]\n[CONTEXTO | turno cliente anterior] Sí, justamente quería hablar de eso. Siento que tengo demasiada plata quieta en instrumentos conservadores. Sé que la tasa de los CDT ha estado interesante, pero quiero empezar a asumir un poco más de riesgo para buscar mayor rentabilidad en el largo plazo.\nTiene sentido plantearlo, sobre todo porque tu horizonte de inversión sigue siendo de 5 a 7 años. Pero antes de aumentar exposición a renta variable, revisemos tres cosas. Perfil de riesgo, asset allocation y timing de entrada. No quiero que tomemos la decisión solo porque el mercado viene subiendo.",
+      "source_segment_ids": [
+        "call_001-seg-0014",
+        "call_001-seg-0015",
+        "call_001-seg-0016",
+        "call_001-seg-0017"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0005",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 64.897,
+      "t_end_s": 80.198,
+      "confidence_min": 0.001,
+      "low_confidence": false,
+      "text": "De acuerdo. Yo estaba pensando en comprar acciones directamente. He estado mirando empresas de tecnología, bancos y algunas acciones del sector energético. Pero no sé si sea mejor irme por acciones individuales, ETF o algún fondo indexado.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 64s-80s | conf:0.00]\n[CONTEXTO | turno cliente anterior] Sí, justamente quería hablar de eso. Siento que tengo demasiada plata quieta en instrumentos conservadores. Sé que la tasa de los CDT ha estado interesante, pero quiero empezar a asumir un poco más de riesgo para buscar mayor rentabilidad en el largo plazo.\nDe acuerdo. Yo estaba pensando en comprar acciones directamente. He estado mirando empresas de tecnología, bancos y algunas acciones del sector energético. Pero no sé si sea mejor irme por acciones individuales, ETF o algún fondo indexado.",
+      "source_segment_ids": [
+        "call_001-seg-0018",
+        "call_001-seg-0019",
+        "call_001-seg-0020",
+        "call_001-seg-0021"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0006",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 81.038,
+      "t_end_s": 109.302,
+      "confidence_min": 0.0,
+      "low_confidence": false,
+      "text": "Esa es la discusión correcta. Técnicamente, comprar acciones individuales te da más control, pero también aumenta el riesgo idiosincrático, es decir, el riesgo propio de cada compañía. Un ETF amplio reduce ese riesgo porque te da diversificación inmediata. Por ejemplo, un ETF que replique un índice accionario global o estadounidense distribuye la exposición entre muchas compañías, sectores y capitalizaciones bursátiles.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 81s-109s | conf:0.00]\n[CONTEXTO | turno cliente anterior] De acuerdo. Yo estaba pensando en comprar acciones directamente. He estado mirando empresas de tecnología, bancos y algunas acciones del sector energético. Pero no sé si sea mejor irme por acciones individuales, ETF o algún fondo indexado.\nEsa es la discusión correcta. Técnicamente, comprar acciones individuales te da más control, pero también aumenta el riesgo idiosincrático, es decir, el riesgo propio de cada compañía. Un ETF amplio reduce ese riesgo porque te da diversificación inmediata. Por ejemplo, un ETF que replique un índice accionario global o estadounidense distribuye la exposición entre muchas compañías, sectores y capitalizaciones bursátiles.",
+      "source_segment_ids": [
+        "call_001-seg-0022",
+        "call_001-seg-0023",
+        "call_001-seg-0024",
+        "call_001-seg-0025"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0007",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 110.122,
+      "t_end_s": 115.245,
+      "confidence_min": 0.529,
+      "low_confidence": false,
+      "text": "Claro. Aunque siento que con acciones individuales podría tener más upside.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 110s-115s | conf:0.53]\n[CONTEXTO | turno cliente anterior] De acuerdo. Yo estaba pensando en comprar acciones directamente. He estado mirando empresas de tecnología, bancos y algunas acciones del sector energético. Pero no sé si sea mejor irme por acciones individuales, ETF o algún fondo indexado.\nClaro. Aunque siento que con acciones individuales podría tener más upside.",
+      "source_segment_ids": [
+        "call_001-seg-0026",
+        "call_001-seg-0027"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0008",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 116.119,
+      "t_end_s": 143.817,
+      "confidence_min": 0.001,
+      "low_confidence": true,
+      "text": "[BAJA CONFIANZA ASR, no usar como evidencia primaria] Podrías, pero también más downside. Si eliges bien, puedes superar al índice. Si eliges mal, puedes quedarte rezagado. La pregunta es si quieres construir una estrategia activa o una estrategia pasiva. Una estrategia activa exige análisis fundamental, seguimiento de resultados trimestrales, múltiplos de valoración, márgenes, flujo de caja libre, deuda neta, guidance de la compañía y sensibilidad a tasas de interés.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 116s-143s | conf:0.00]\n[CONTEXTO | turno cliente anterior] Claro. Aunque siento que con acciones individuales podría tener más upside.\n[BAJA CONFIANZA ASR, no usar como evidencia primaria] [BAJA CONFIANZA ASR, no usar como evidencia primaria] Podrías, pero también más downside. Si eliges bien, puedes superar al índice. Si eliges mal, puedes quedarte rezagado. La pregunta es si quieres construir una estrategia activa o una estrategia pasiva. Una estrategia activa exige análisis fundamental, seguimiento de resultados trimestrales, múltiplos de valoración, márgenes, flujo de caja libre, deuda neta, guidance de la compañía y sensibilidad a tasas de interés.",
+      "source_segment_ids": [
+        "call_001-seg-0028",
+        "call_001-seg-0029",
+        "call_001-seg-0030",
+        "call_001-seg-0031",
+        "call_001-seg-0032"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0009",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 144.696,
+      "t_end_s": 157.16,
+      "confidence_min": 0.321,
+      "low_confidence": false,
+      "text": "Yo he estado leyendo un poco sobre múltiplos. Por ejemplo, PE, EB, EBITDA, Price to Sales y Free Cash Flow Yield. Pero todavía no sé cómo interpretarlos bien.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 144s-157s | conf:0.32]\n[CONTEXTO | turno cliente anterior] Claro. Aunque siento que con acciones individuales podría tener más upside.\nYo he estado leyendo un poco sobre múltiplos. Por ejemplo, PE, EB, EBITDA, Price to Sales y Free Cash Flow Yield. Pero todavía no sé cómo interpretarlos bien.",
+      "source_segment_ids": [
+        "call_001-seg-0033",
+        "call_001-seg-0034",
+        "call_001-seg-0035"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0010",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 158.07,
+      "t_end_s": 192.048,
+      "confidence_min": 0.001,
+      "low_confidence": false,
+      "text": "Perfecto. Esos son buenos puntos de partida. El PE, o precio sobre utilidad, te muestra cuánto está pagando el mercado por cada peso o dólar de utilidad de la empresa. El EB, EBITDA, sirve para comparar compañías con diferentes estructuras de capital, porque toma el valor de la empresa incluyendo deuda y caja. El Price to Sales puede ser útil en empresas de crecimiento que todavía no generan utilidades consistentes. Y el Free Cash Flow Yield, Te ayuda a mirar qué tanto flujo de caja genera la empresa frente a su valor de mercado.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 158s-192s | conf:0.00]\n[CONTEXTO | turno cliente anterior] Yo he estado leyendo un poco sobre múltiplos. Por ejemplo, PE, EB, EBITDA, Price to Sales y Free Cash Flow Yield. Pero todavía no sé cómo interpretarlos bien.\nPerfecto. Esos son buenos puntos de partida. El PE, o precio sobre utilidad, te muestra cuánto está pagando el mercado por cada peso o dólar de utilidad de la empresa. El EB, EBITDA, sirve para comparar compañías con diferentes estructuras de capital, porque toma el valor de la empresa incluyendo deuda y caja. El Price to Sales puede ser útil en empresas de crecimiento que todavía no generan utilidades consistentes. Y el Free Cash Flow Yield, Te ayuda a mirar qué tanto flujo de caja genera la empresa frente a su valor de mercado.",
+      "source_segment_ids": [
+        "call_001-seg-0036",
+        "call_001-seg-0037",
+        "call_001-seg-0038",
+        "call_001-seg-0039",
+        "call_001-seg-0040",
+        "call_001-seg-0041",
+        "call_001-seg-0042"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0011",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 192.949,
+      "t_end_s": 197.232,
+      "confidence_min": 0.77,
+      "low_confidence": false,
+      "text": "Entonces, si una empresa tiene PE alto, ¿está cara?",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 192s-197s | conf:0.77]\n[CONTEXTO | turno cliente anterior] Yo he estado leyendo un poco sobre múltiplos. Por ejemplo, PE, EB, EBITDA, Price to Sales y Free Cash Flow Yield. Pero todavía no sé cómo interpretarlos bien.\nEntonces, si una empresa tiene PE alto, ¿está cara?",
+      "source_segment_ids": [
+        "call_001-seg-0043"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0012",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 198.013,
+      "t_end_s": 225.555,
+      "confidence_min": 0.001,
+      "low_confidence": false,
+      "text": "No necesariamente. Un PE alto puede indicar sobrevaloración, pero también puede reflejar expectativas altas de crecimiento. Lo importante es compararlo contra su propio histórico, contra empresas comparables y contra el crecimiento esperado de utilidades. Ahí entra el PEG Ratio, que ajusta el PE por crecimiento. Una empresa puede parecer cara por PE, pero razonable si sus earnings crecen a una tasa alta y sostenible.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 198s-225s | conf:0.00]\n[CONTEXTO | turno cliente anterior] Entonces, si una empresa tiene PE alto, ¿está cara?\nNo necesariamente. Un PE alto puede indicar sobrevaloración, pero también puede reflejar expectativas altas de crecimiento. Lo importante es compararlo contra su propio histórico, contra empresas comparables y contra el crecimiento esperado de utilidades. Ahí entra el PEG Ratio, que ajusta el PE por crecimiento. Una empresa puede parecer cara por PE, pero razonable si sus earnings crecen a una tasa alta y sostenible.",
+      "source_segment_ids": [
+        "call_001-seg-0044",
+        "call_001-seg-0045",
+        "call_001-seg-0046",
+        "call_001-seg-0047",
+        "call_001-seg-0048"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0013",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 226.456,
+      "t_end_s": 235.504,
+      "confidence_min": 0.529,
+      "low_confidence": false,
+      "text": "Entiendo. También quería preguntarte por el dólar. Si compro acciones de Estados Unidos desde Colombia, tengo riesgo cambiario, ¿cierto?",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 226s-235s | conf:0.53]\n[CONTEXTO | turno cliente anterior] Entonces, si una empresa tiene PE alto, ¿está cara?\nEntiendo. También quería preguntarte por el dólar. Si compro acciones de Estados Unidos desde Colombia, tengo riesgo cambiario, ¿cierto?",
+      "source_segment_ids": [
+        "call_001-seg-0049",
+        "call_001-seg-0050",
+        "call_001-seg-0051"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0014",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 236.556,
+      "t_end_s": 261.519,
+      "confidence_min": 0.0,
+      "low_confidence": false,
+      "text": "Correcto, tendrías exposición a USD.COP. Tu retorno final en pesos colombianos dependería de dos variables, el rendimiento del activo en dólares y la variación de la tasa de cambio. Si la acción sube 8% en dólares, pero el peso colombiano se aprecia frente al dólar, tu rentabilidad en pesos puede reducirse. Si el dólar sube, puede aumentar tu rentabilidad en COP.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 236s-261s | conf:0.00]\n[CONTEXTO | turno cliente anterior] Entiendo. También quería preguntarte por el dólar. Si compro acciones de Estados Unidos desde Colombia, tengo riesgo cambiario, ¿cierto?\nCorrecto, tendrías exposición a USD.COP. Tu retorno final en pesos colombianos dependería de dos variables, el rendimiento del activo en dólares y la variación de la tasa de cambio. Si la acción sube 8% en dólares, pero el peso colombiano se aprecia frente al dólar, tu rentabilidad en pesos puede reducirse. Si el dólar sube, puede aumentar tu rentabilidad en COP.",
+      "source_segment_ids": [
+        "call_001-seg-0052",
+        "call_001-seg-0053",
+        "call_001-seg-0054",
+        "call_001-seg-0055"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0015",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 262.288,
+      "t_end_s": 267.513,
+      "confidence_min": 0.339,
+      "low_confidence": false,
+      "text": "Entonces, ahí hay una especie de cobertura natural, pero también volatilidad adicional.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 262s-267s | conf:0.34]\n[CONTEXTO | turno cliente anterior] Entiendo. También quería preguntarte por el dólar. Si compro acciones de Estados Unidos desde Colombia, tengo riesgo cambiario, ¿cierto?\nEntonces, ahí hay una especie de cobertura natural, pero también volatilidad adicional.",
+      "source_segment_ids": [
+        "call_001-seg-0056"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0016",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 268.494,
+      "t_end_s": 288.912,
+      "confidence_min": 0.471,
+      "low_confidence": false,
+      "text": "Exactamente. No lo llamaría cobertura perfecta, pero sí una diversificación monetaria. Como tus ingresos están en pesos colombianos, tener parte del patrimonio en dólares puede reducir concentración local. Pero hay que medirlo dentro del portafolio completo. No queremos que termines con una exposición cambiaria excesiva sin darte cuenta.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 268s-288s | conf:0.47]\n[CONTEXTO | turno cliente anterior] Entonces, ahí hay una especie de cobertura natural, pero también volatilidad adicional.\nExactamente. No lo llamaría cobertura perfecta, pero sí una diversificación monetaria. Como tus ingresos están en pesos colombianos, tener parte del patrimonio en dólares puede reducir concentración local. Pero hay que medirlo dentro del portafolio completo. No queremos que termines con una exposición cambiaria excesiva sin darte cuenta.",
+      "source_segment_ids": [
+        "call_001-seg-0057",
+        "call_001-seg-0058",
+        "call_001-seg-0059",
+        "call_001-seg-0060",
+        "call_001-seg-0061"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0017",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 289.847,
+      "t_end_s": 296.473,
+      "confidence_min": 0.036,
+      "low_confidence": false,
+      "text": "Hoy tengo más o menos 15% del portafolio en dólares, principalmente en el ETF que compramos hace unos meses.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 289s-296s | conf:0.04]\n[CONTEXTO | turno cliente anterior] Entonces, ahí hay una especie de cobertura natural, pero también volatilidad adicional.\nHoy tengo más o menos 15% del portafolio en dólares, principalmente en el ETF que compramos hace unos meses.",
+      "source_segment_ids": [
+        "call_001-seg-0062"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0018",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 297.514,
+      "t_end_s": 326.824,
+      "confidence_min": 0.002,
+      "low_confidence": false,
+      "text": "Sí, lo revisé. Actualmente, tu portafolio está aproximadamente así. 45% en renta fija local, 25% en liquidez y equivalentes de efectivo, 15% en renta variable internacional, 10% en CDT y 5% en el fondo conservador. Si quieres aumentar acciones, podríamos llevar la renta variable internacional del 15 al 25% o 30%, pero de manera escalonada.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 297s-326s | conf:0.00]\n[CONTEXTO | turno cliente anterior] Hoy tengo más o menos 15% del portafolio en dólares, principalmente en el ETF que compramos hace unos meses.\nSí, lo revisé. Actualmente, tu portafolio está aproximadamente así. 45% en renta fija local, 25% en liquidez y equivalentes de efectivo, 15% en renta variable internacional, 10% en CDT y 5% en el fondo conservador. Si quieres aumentar acciones, podríamos llevar la renta variable internacional del 15 al 25% o 30%, pero de manera escalonada.",
+      "source_segment_ids": [
+        "call_001-seg-0063",
+        "call_001-seg-0064",
+        "call_001-seg-0065",
+        "call_001-seg-0066"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0019",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 326.844,
+      "t_end_s": 328.705,
+      "confidence_min": 0.776,
+      "low_confidence": false,
+      "text": "¿Con inversión periódica?",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 326s-328s | conf:0.78]\n[CONTEXTO | turno cliente anterior] Hoy tengo más o menos 15% del portafolio en dólares, principalmente en el ETF que compramos hace unos meses.\n¿Con inversión periódica?",
+      "source_segment_ids": [
+        "call_001-seg-0067"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0020",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 329.753,
+      "t_end_s": 347.244,
+      "confidence_min": 0.0,
+      "low_confidence": false,
+      "text": "Sí, una estrategia de dollar cost averaging. En lugar de invertir todo el monto en una sola fecha, hacemos entradas parciales durante varios meses. Así reduces el riesgo de entrar justo en un pico de mercado. No elimina la volatilidad, pero suaviza el precio promedio de compra.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 329s-347s | conf:0.00]\n[CONTEXTO | turno cliente anterior] ¿Con inversión periódica?\nSí, una estrategia de dollar cost averaging. En lugar de invertir todo el monto en una sola fecha, hacemos entradas parciales durante varios meses. Así reduces el riesgo de entrar justo en un pico de mercado. No elimina la volatilidad, pero suaviza el precio promedio de compra.",
+      "source_segment_ids": [
+        "call_001-seg-0068",
+        "call_001-seg-0069",
+        "call_001-seg-0070",
+        "call_001-seg-0071"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0021",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 347.264,
+      "t_end_s": 352.788,
+      "confidence_min": 0.54,
+      "low_confidence": false,
+      "text": "¿Y tendría sentido hacer market timing? Esperar una corrección, por ejemplo.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 347s-352s | conf:0.54]\n[CONTEXTO | turno cliente anterior] ¿Con inversión periódica?\n¿Y tendría sentido hacer market timing? Esperar una corrección, por ejemplo.",
+      "source_segment_ids": [
+        "call_001-seg-0072",
+        "call_001-seg-0073"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0022",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 353.655,
+      "t_end_s": 375.288,
+      "confidence_min": 0.006,
+      "low_confidence": false,
+      "text": "El problema del market timing es que exige acertar dos veces, cuándo salir o no entrar, y cuándo entrar. La evidencia muestra que incluso inversionistas profesionales tienen dificultad para hacerlo de forma consistente. Para tu perfil, prefiero una estrategia disciplinada, asignación objetivo, rebalanceo periódico y compras escalonadas.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 353s-375s | conf:0.01]\n[CONTEXTO | turno cliente anterior] ¿Y tendría sentido hacer market timing? Esperar una corrección, por ejemplo.\nEl problema del market timing es que exige acertar dos veces, cuándo salir o no entrar, y cuándo entrar. La evidencia muestra que incluso inversionistas profesionales tienen dificultad para hacerlo de forma consistente. Para tu perfil, prefiero una estrategia disciplinada, asignación objetivo, rebalanceo periódico y compras escalonadas.",
+      "source_segment_ids": [
+        "call_001-seg-0074",
+        "call_001-seg-0075",
+        "call_001-seg-0076"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0023",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 375.309,
+      "t_end_s": 377.43,
+      "confidence_min": 0.419,
+      "low_confidence": true,
+      "text": "[BAJA CONFIANZA ASR, no usar como evidencia primaria] Rebalanceo cada cuánto.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 375s-377s | conf:0.42]\n[CONTEXTO | turno cliente anterior] ¿Y tendría sentido hacer market timing? Esperar una corrección, por ejemplo.\n[BAJA CONFIANZA ASR, no usar como evidencia primaria] [BAJA CONFIANZA ASR, no usar como evidencia primaria] Rebalanceo cada cuánto.",
+      "source_segment_ids": [
+        "call_001-seg-0077"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0024",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 378.465,
+      "t_end_s": 412.153,
+      "confidence_min": 0.0,
+      "low_confidence": false,
+      "text": "Podemos hacerlo trimestral o semestral. Supongamos que definimos una asignación objetivo de 30% en renta variable, 55% en renta fija y 15% en liquidez. Si las acciones suben mucho y pasan a representar 38% del portafolio, vendemos una parte o redirigimos nuevos aportes hacia renta fija. Si las acciones caen y bajan a 24%, usamos nuevos aportes para comprar más renta variable. Eso obliga a comprar bajo y vender alto de manera sistemática.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 378s-412s | conf:0.00]\n[CONTEXTO | turno cliente anterior] [BAJA CONFIANZA ASR, no usar como evidencia primaria] Rebalanceo cada cuánto.\nPodemos hacerlo trimestral o semestral. Supongamos que definimos una asignación objetivo de 30% en renta variable, 55% en renta fija y 15% en liquidez. Si las acciones suben mucho y pasan a representar 38% del portafolio, vendemos una parte o redirigimos nuevos aportes hacia renta fija. Si las acciones caen y bajan a 24%, usamos nuevos aportes para comprar más renta variable. Eso obliga a comprar bajo y vender alto de manera sistemática.",
+      "source_segment_ids": [
+        "call_001-seg-0078",
+        "call_001-seg-0079",
+        "call_001-seg-0080",
+        "call_001-seg-0081",
+        "call_001-seg-0082"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0025",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 413.013,
+      "t_end_s": 416.574,
+      "confidence_min": 0.029,
+      "low_confidence": true,
+      "text": "Me gusta. [BAJA CONFIANZA ASR, no usar como evidencia primaria] Suena menos emocional.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 413s-416s | conf:0.03]\n[CONTEXTO | turno cliente anterior] [BAJA CONFIANZA ASR, no usar como evidencia primaria] Rebalanceo cada cuánto.\n[BAJA CONFIANZA ASR, no usar como evidencia primaria] Me gusta. [BAJA CONFIANZA ASR, no usar como evidencia primaria] Suena menos emocional.",
+      "source_segment_ids": [
+        "call_001-seg-0083",
+        "call_001-seg-0084"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0026",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 416.654,
+      "t_end_s": 430.176,
+      "confidence_min": 0.496,
+      "low_confidence": false,
+      "text": "Ese es el punto. En renta variable, el riesgo emocional es tan importante como el riesgo de mercado. La volatilidad puede hacer que un inversionista venda en drawdowns fuertes, aunque la tesis de inversión siga intacta.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 416s-430s | conf:0.50]\n[CONTEXTO | turno cliente anterior] Me gusta. [BAJA CONFIANZA ASR, no usar como evidencia primaria] Suena menos emocional.\nEse es el punto. En renta variable, el riesgo emocional es tan importante como el riesgo de mercado. La volatilidad puede hacer que un inversionista venda en drawdowns fuertes, aunque la tesis de inversión siga intacta.",
+      "source_segment_ids": [
+        "call_001-seg-0085",
+        "call_001-seg-0086",
+        "call_001-seg-0087"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0027",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 430.996,
+      "t_end_s": 433.917,
+      "confidence_min": 0.491,
+      "low_confidence": false,
+      "text": "Hablemos de sectores. ¿Qué opinas de tecnología?",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 430s-433s | conf:0.49]\n[CONTEXTO | turno cliente anterior] Me gusta. [BAJA CONFIANZA ASR, no usar como evidencia primaria] Suena menos emocional.\nHablemos de sectores. ¿Qué opinas de tecnología?",
+      "source_segment_ids": [
+        "call_001-seg-0088",
+        "call_001-seg-0089"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0028",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 435.101,
+      "t_end_s": 463.364,
+      "confidence_min": 0.009,
+      "low_confidence": false,
+      "text": "Tecnología sigue siendo un sector atractivo por crecimiento, márgenes y generación de caja, pero hay que revisar valoración. Muchas compañías tech tienen múltiplos exigentes. Eso significa que el mercado ya descuenta crecimiento futuro. Si los earnings no cumplen expectativas, el precio puede corregir fuerte. Además, el sector es sensible a tasas de descuento. Cuando suben las tasas, los flujos futuros valen menos en valor presente.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 435s-463s | conf:0.01]\n[CONTEXTO | turno cliente anterior] Hablemos de sectores. ¿Qué opinas de tecnología?\nTecnología sigue siendo un sector atractivo por crecimiento, márgenes y generación de caja, pero hay que revisar valoración. Muchas compañías tech tienen múltiplos exigentes. Eso significa que el mercado ya descuenta crecimiento futuro. Si los earnings no cumplen expectativas, el precio puede corregir fuerte. Además, el sector es sensible a tasas de descuento. Cuando suben las tasas, los flujos futuros valen menos en valor presente.",
+      "source_segment_ids": [
+        "call_001-seg-0090",
+        "call_001-seg-0091",
+        "call_001-seg-0092",
+        "call_001-seg-0093",
+        "call_001-seg-0094",
+        "call_001-seg-0095"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0029",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 464.235,
+      "t_end_s": 467.078,
+      "confidence_min": 0.008,
+      "low_confidence": true,
+      "text": "[BAJA CONFIANZA ASR, no usar como evidencia primaria] Eso conecta con el DCF, ¿no?",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 464s-467s | conf:0.01]\n[CONTEXTO | turno cliente anterior] Hablemos de sectores. ¿Qué opinas de tecnología?\n[BAJA CONFIANZA ASR, no usar como evidencia primaria] [BAJA CONFIANZA ASR, no usar como evidencia primaria] Eso conecta con el DCF, ¿no?",
+      "source_segment_ids": [
+        "call_001-seg-0096"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0030",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 467.138,
+      "t_end_s": 486.656,
+      "confidence_min": 0.002,
+      "low_confidence": false,
+      "text": "Exactamente. En un modelo de flujo de caja descontado, proyectas free cash flows futuros y los descuentas a una tasa que refleja el costo de capital, usualmente el WACC. Si el WACC sube, el valor presente de la compañía baja, especialmente en empresas de crecimiento, donde gran parte del valor está en flujos lejanos.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 467s-486s | conf:0.00]\n[CONTEXTO | turno cliente anterior] [BAJA CONFIANZA ASR, no usar como evidencia primaria] Eso conecta con el DCF, ¿no?\nExactamente. En un modelo de flujo de caja descontado, proyectas free cash flows futuros y los descuentas a una tasa que refleja el costo de capital, usualmente el WACC. Si el WACC sube, el valor presente de la compañía baja, especialmente en empresas de crecimiento, donde gran parte del valor está en flujos lejanos.",
+      "source_segment_ids": [
+        "call_001-seg-0097",
+        "call_001-seg-0098",
+        "call_001-seg-0099"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0031",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 486.676,
+      "t_end_s": 488.398,
+      "confidence_min": 0.492,
+      "low_confidence": true,
+      "text": "[BAJA CONFIANZA ASR, no usar como evidencia primaria] ¿Y bancos?",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 486s-488s | conf:0.49]\n[CONTEXTO | turno cliente anterior] [BAJA CONFIANZA ASR, no usar como evidencia primaria] Eso conecta con el DCF, ¿no?\n[BAJA CONFIANZA ASR, no usar como evidencia primaria] [BAJA CONFIANZA ASR, no usar como evidencia primaria] ¿Y bancos?",
+      "source_segment_ids": [
+        "call_001-seg-0100"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0032",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 489.32,
+      "t_end_s": 510.54,
+      "confidence_min": 0.0,
+      "low_confidence": false,
+      "text": "Los bancos se analizan distinto. Ahí miras margen financiero neto, calidad de cartera, provisiones, ROE, ROA, eficiencia operativa, índice de solvencia y crecimiento del crédito. También son sensibles al ciclo económico. En un entorno de desaceleración puede aumentar la mora y presionar utilidades.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 489s-510s | conf:0.00]\n[CONTEXTO | turno cliente anterior] [BAJA CONFIANZA ASR, no usar como evidencia primaria] ¿Y bancos?\nLos bancos se analizan distinto. Ahí miras margen financiero neto, calidad de cartera, provisiones, ROE, ROA, eficiencia operativa, índice de solvencia y crecimiento del crédito. También son sensibles al ciclo económico. En un entorno de desaceleración puede aumentar la mora y presionar utilidades.",
+      "source_segment_ids": [
+        "call_001-seg-0101",
+        "call_001-seg-0102",
+        "call_001-seg-0103",
+        "call_001-seg-0104"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0033",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 510.56,
+      "t_end_s": 512.222,
+      "confidence_min": 0.782,
+      "low_confidence": false,
+      "text": "¿Y energía?",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 510s-512s | conf:0.78]\n[CONTEXTO | turno cliente anterior] [BAJA CONFIANZA ASR, no usar como evidencia primaria] ¿Y bancos?\n¿Y energía?",
+      "source_segment_ids": [
+        "call_001-seg-0105"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0034",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 513.9,
+      "t_end_s": 531.953,
+      "confidence_min": 0.001,
+      "low_confidence": false,
+      "text": "Energía puede ofrecer dividendos interesantes, pero depende mucho del precio de commodities, regulación, capex, reservas, costos de producción y transición energética. También hay riesgo geopolítico. En algunos casos son compañías con flujo de caja fuerte, pero más cíclicas.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 513s-531s | conf:0.00]\n[CONTEXTO | turno cliente anterior] ¿Y energía?\nEnergía puede ofrecer dividendos interesantes, pero depende mucho del precio de commodities, regulación, capex, reservas, costos de producción y transición energética. También hay riesgo geopolítico. En algunos casos son compañías con flujo de caja fuerte, pero más cíclicas.",
+      "source_segment_ids": [
+        "call_001-seg-0106",
+        "call_001-seg-0107",
+        "call_001-seg-0108"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0035",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 532.873,
+      "t_end_s": 537.557,
+      "confidence_min": 0.82,
+      "low_confidence": false,
+      "text": "Entonces, si compro acciones individuales, debería diversificar por sector.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 532s-537s | conf:0.82]\n[CONTEXTO | turno cliente anterior] ¿Y energía?\nEntonces, si compro acciones individuales, debería diversificar por sector.",
+      "source_segment_ids": [
+        "call_001-seg-0109"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0036",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 538.632,
+      "t_end_s": 559.428,
+      "confidence_min": 0.009,
+      "low_confidence": false,
+      "text": "Sí, pero no solo por sector. También por región, moneda, capitalización y factor de inversión. Puedes combinar exposición a growth, value, quality, dividendos y baja volatilidad. Un portafolio concentrado en cinco acciones tecnológicas no está realmente diversificado, aunque sean compañías diferentes.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 538s-559s | conf:0.01]\n[CONTEXTO | turno cliente anterior] Entonces, si compro acciones individuales, debería diversificar por sector.\nSí, pero no solo por sector. También por región, moneda, capitalización y factor de inversión. Puedes combinar exposición a growth, value, quality, dividendos y baja volatilidad. Un portafolio concentrado en cinco acciones tecnológicas no está realmente diversificado, aunque sean compañías diferentes.",
+      "source_segment_ids": [
+        "call_001-seg-0110",
+        "call_001-seg-0111",
+        "call_001-seg-0112",
+        "call_001-seg-0113"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0037",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 559.448,
+      "t_end_s": 564.132,
+      "confidence_min": 0.003,
+      "low_confidence": false,
+      "text": "¿Crees que deberíamos dejar una parte en ETF y otra en acciones puntuales?",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 559s-564s | conf:0.00]\n[CONTEXTO | turno cliente anterior] Entonces, si compro acciones individuales, debería diversificar por sector.\n¿Crees que deberíamos dejar una parte en ETF y otra en acciones puntuales?",
+      "source_segment_ids": [
+        "call_001-seg-0114"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0038",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 565.23,
+      "t_end_s": 588.881,
+      "confidence_min": 0.0,
+      "low_confidence": false,
+      "text": "Esa puede ser una estructura razonable. Por ejemplo, usar un ETF amplio como núcleo del portafolio, lo que se conoce como core, y dejar una parte más pequeña para posiciones satélite en acciones individuales. El core te da diversificación y menor tracking error frente al mercado. Las posiciones satélite te permiten buscar alfa, pero con control de riesgo.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 565s-588s | conf:0.00]\n[CONTEXTO | turno cliente anterior] ¿Crees que deberíamos dejar una parte en ETF y otra en acciones puntuales?\nEsa puede ser una estructura razonable. Por ejemplo, usar un ETF amplio como núcleo del portafolio, lo que se conoce como core, y dejar una parte más pequeña para posiciones satélite en acciones individuales. El core te da diversificación y menor tracking error frente al mercado. Las posiciones satélite te permiten buscar alfa, pero con control de riesgo.",
+      "source_segment_ids": [
+        "call_001-seg-0115",
+        "call_001-seg-0116",
+        "call_001-seg-0117",
+        "call_001-seg-0118"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0039",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 588.901,
+      "t_end_s": 592.023,
+      "confidence_min": 0.326,
+      "low_confidence": false,
+      "text": "¿Cuánto dejarías para esas posiciones satélite?",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 588s-592s | conf:0.33]\n[CONTEXTO | turno cliente anterior] ¿Crees que deberíamos dejar una parte en ETF y otra en acciones puntuales?\n¿Cuánto dejarías para esas posiciones satélite?",
+      "source_segment_ids": [
+        "call_001-seg-0119"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0040",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 592.89,
+      "t_end_s": 611.276,
+      "confidence_min": 0.0,
+      "low_confidence": false,
+      "text": "Para tu perfil moderado, no pondría más del 5 al 10% del portafolio total en acciones individuales inicialmente. Y dentro de ese porcentaje, limitaría cada posición a un máximo de 2 o 3% del portafolio. Así, si una tesis falla, el daño total es manejable.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 592s-611s | conf:0.00]\n[CONTEXTO | turno cliente anterior] ¿Cuánto dejarías para esas posiciones satélite?\nPara tu perfil moderado, no pondría más del 5 al 10% del portafolio total en acciones individuales inicialmente. Y dentro de ese porcentaje, limitaría cada posición a un máximo de 2 o 3% del portafolio. Así, si una tesis falla, el daño total es manejable.",
+      "source_segment_ids": [
+        "call_001-seg-0120",
+        "call_001-seg-0121",
+        "call_001-seg-0122"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0041",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 612.176,
+      "t_end_s": 614.877,
+      "confidence_min": 0.0,
+      "low_confidence": false,
+      "text": "Eso evita que una sola acción me destruya el portafolio.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 612s-614s | conf:0.00]\n[CONTEXTO | turno cliente anterior] ¿Cuánto dejarías para esas posiciones satélite?\nEso evita que una sola acción me destruya el portafolio.",
+      "source_segment_ids": [
+        "call_001-seg-0123"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0042",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 615.912,
+      "t_end_s": 637.762,
+      "confidence_min": 0.0,
+      "low_confidence": false,
+      "text": "Exacto. También podemos definir stop loss mental, o mejor aún, criterios de salida. No necesariamente vender porque cayó 10%, sino porque cambió la tesis, deterioro de márgenes, caída estructural de ingresos, exceso de deuda, pérdida de ventaja competitiva, mala asignación de capital o valoración injustificable.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 615s-637s | conf:0.00]\n[CONTEXTO | turno cliente anterior] Eso evita que una sola acción me destruya el portafolio.\nExacto. También podemos definir stop loss mental, o mejor aún, criterios de salida. No necesariamente vender porque cayó 10%, sino porque cambió la tesis, deterioro de márgenes, caída estructural de ingresos, exceso de deuda, pérdida de ventaja competitiva, mala asignación de capital o valoración injustificable.",
+      "source_segment_ids": [
+        "call_001-seg-0124",
+        "call_001-seg-0125",
+        "call_001-seg-0126"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0043",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 638.563,
+      "t_end_s": 641.224,
+      "confidence_min": 0.181,
+      "low_confidence": false,
+      "text": "Me gusta más pensar en tesis que en precio.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 638s-641s | conf:0.18]\n[CONTEXTO | turno cliente anterior] Eso evita que una sola acción me destruya el portafolio.\nMe gusta más pensar en tesis que en precio.",
+      "source_segment_ids": [
+        "call_001-seg-0127"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0044",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 641.981,
+      "t_end_s": 658.43,
+      "confidence_min": 0.492,
+      "low_confidence": false,
+      "text": "Es más profesional. El precio importa, pero hay que conectarlo con valor intrínseco. Una buena empresa puede ser mala inversión si la compras demasiado cara. Y una empresa castigada puede ser oportunidad si el mercado sobre reacciona, aunque eso exige análisis más fino.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 641s-658s | conf:0.49]\n[CONTEXTO | turno cliente anterior] Me gusta más pensar en tesis que en precio.\nEs más profesional. El precio importa, pero hay que conectarlo con valor intrínseco. Una buena empresa puede ser mala inversión si la compras demasiado cara. Y una empresa castigada puede ser oportunidad si el mercado sobre reacciona, aunque eso exige análisis más fino.",
+      "source_segment_ids": [
+        "call_001-seg-0128",
+        "call_001-seg-0129",
+        "call_001-seg-0130",
+        "call_001-seg-0131"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0045",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 658.45,
+      "t_end_s": 662.952,
+      "confidence_min": 0.404,
+      "low_confidence": false,
+      "text": "¿Qué opinas de dividendos? Me llama la atención recibir flujo.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 658s-662s | conf:0.40]\n[CONTEXTO | turno cliente anterior] Me gusta más pensar en tesis que en precio.\n¿Qué opinas de dividendos? Me llama la atención recibir flujo.",
+      "source_segment_ids": [
+        "call_001-seg-0132",
+        "call_001-seg-0133"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0046",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 663.845,
+      "t_end_s": 683.402,
+      "confidence_min": 0.002,
+      "low_confidence": false,
+      "text": "Los dividendos son útiles, pero no deben ser el único criterio. Hay que mirar payout ratio, sostenibilidad del dividendo, flujo de caja libre y nivel de endeudamiento. Un dividend yield alto puede ser atractivo, pero también puede ser una señal de riesgo si el precio cayó porque el mercado espera recorte del dividendo.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 663s-683s | conf:0.00]\n[CONTEXTO | turno cliente anterior] ¿Qué opinas de dividendos? Me llama la atención recibir flujo.\nLos dividendos son útiles, pero no deben ser el único criterio. Hay que mirar payout ratio, sostenibilidad del dividendo, flujo de caja libre y nivel de endeudamiento. Un dividend yield alto puede ser atractivo, pero también puede ser una señal de riesgo si el precio cayó porque el mercado espera recorte del dividendo.",
+      "source_segment_ids": [
+        "call_001-seg-0134",
+        "call_001-seg-0135",
+        "call_001-seg-0136"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0047",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 684.242,
+      "t_end_s": 687.225,
+      "confidence_min": 0.441,
+      "low_confidence": false,
+      "text": "O sea, yield alto no siempre es bueno.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 684s-687s | conf:0.44]\n[CONTEXTO | turno cliente anterior] ¿Qué opinas de dividendos? Me llama la atención recibir flujo.\nO sea, yield alto no siempre es bueno.",
+      "source_segment_ids": [
+        "call_001-seg-0137"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0048",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 688.238,
+      "t_end_s": 703.491,
+      "confidence_min": 0.0,
+      "low_confidence": false,
+      "text": "Correcto. Además, en etapa de acumulación patrimonial, muchas veces conviene reinvertir dividendos para aprovechar capitalización compuesta. El ingreso pasivo es más relevante cuando estás en etapa de retiro o necesitas flujo recurrente.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 688s-703s | conf:0.00]\n[CONTEXTO | turno cliente anterior] O sea, yield alto no siempre es bueno.\nCorrecto. Además, en etapa de acumulación patrimonial, muchas veces conviene reinvertir dividendos para aprovechar capitalización compuesta. El ingreso pasivo es más relevante cuando estás en etapa de retiro o necesitas flujo recurrente.",
+      "source_segment_ids": [
+        "call_001-seg-0138",
+        "call_001-seg-0139",
+        "call_001-seg-0140"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0049",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 704.352,
+      "t_end_s": 707.675,
+      "confidence_min": 0.666,
+      "low_confidence": false,
+      "text": "Tiene sentido. Yo todavía estoy más en acumulación.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 704s-707s | conf:0.67]\n[CONTEXTO | turno cliente anterior] O sea, yield alto no siempre es bueno.\nTiene sentido. Yo todavía estoy más en acumulación.",
+      "source_segment_ids": [
+        "call_001-seg-0141",
+        "call_001-seg-0142"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0050",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 708.853,
+      "t_end_s": 726.002,
+      "confidence_min": 0.009,
+      "low_confidence": false,
+      "text": "Entonces, priorizaría crecimiento ajustado por riesgo, diversificación y disciplina de aportes. También revisaría costos, comisiones de intermediación, spreads, expense ratio de los ETF, costos cambiarios y posibles impuestos sobre dividendos o ganancias de capital.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 708s-726s | conf:0.01]\n[CONTEXTO | turno cliente anterior] Tiene sentido. Yo todavía estoy más en acumulación.\nEntonces, priorizaría crecimiento ajustado por riesgo, diversificación y disciplina de aportes. También revisaría costos, comisiones de intermediación, spreads, expense ratio de los ETF, costos cambiarios y posibles impuestos sobre dividendos o ganancias de capital.",
+      "source_segment_ids": [
+        "call_001-seg-0143",
+        "call_001-seg-0144"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0051",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 726.862,
+      "t_end_s": 732.385,
+      "confidence_min": 0.001,
+      "low_confidence": false,
+      "text": "Eso quería preguntarte. A veces las plataformas parecen baratas, pero no sé dónde cobran.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 726s-732s | conf:0.00]\n[CONTEXTO | turno cliente anterior] Tiene sentido. Yo todavía estoy más en acumulación.\nEso quería preguntarte. A veces las plataformas parecen baratas, pero no sé dónde cobran.",
+      "source_segment_ids": [
+        "call_001-seg-0145",
+        "call_001-seg-0146"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0052",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 733.548,
+      "t_end_s": 785.449,
+      "confidence_min": 0.0,
+      "low_confidence": false,
+      "text": "Exacto. Hay costos explícitos y costos implícitos. Los explícitos son comisiones, administración o custodia. Los implícitos pueden estar en el spread de compraventa, tasa de conversión de divisas o ejecución de la orden. Para montos pequeños, los costos pueden comerse una parte relevante de la rentabilidad. Hay que verificar regulación, custodia de activos, protección al inversionista, facilidad para reportes tributarios y liquidez de los instrumentos. Bien, otro tema, tipos de órdenes. Si vamos a comprar acciones o ETF, prefiero usar órdenes limitadas en lugar de órdenes a mercado, especialmente si hay volatilidad o si el activo tiene menor liquidez. Con una orden limitada, defines el precio máximo al que estás dispuesto a comprar.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 733s-785s | conf:0.00]\n[CONTEXTO | turno cliente anterior] Eso quería preguntarte. A veces las plataformas parecen baratas, pero no sé dónde cobran.\nExacto. Hay costos explícitos y costos implícitos. Los explícitos son comisiones, administración o custodia. Los implícitos pueden estar en el spread de compraventa, tasa de conversión de divisas o ejecución de la orden. Para montos pequeños, los costos pueden comerse una parte relevante de la rentabilidad. Hay que verificar regulación, custodia de activos, protección al inversionista, facilidad para reportes tributarios y liquidez de los instrumentos. Bien, otro tema, tipos de órdenes. Si vamos a comprar acciones o ETF, prefiero usar órdenes limitadas en lugar de órdenes a mercado, especialmente si hay volatilidad o si el activo tiene menor liquidez. Con una orden limitada, defines el precio máximo al que estás dispuesto a comprar.",
+      "source_segment_ids": [
+        "call_001-seg-0147",
+        "call_001-seg-0148",
+        "call_001-seg-0149",
+        "call_001-seg-0150",
+        "call_001-seg-0151",
+        "call_001-seg-0152",
+        "call_001-seg-0153",
+        "call_001-seg-0154",
+        "call_001-seg-0155"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0053",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 785.469,
+      "t_end_s": 788.511,
+      "confidence_min": 0.288,
+      "low_confidence": false,
+      "text": "¿Y si no se ejecuta?",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 785s-788s | conf:0.29]\n[CONTEXTO | turno cliente anterior] Eso quería preguntarte. A veces las plataformas parecen baratas, pero no sé dónde cobran.\n¿Y si no se ejecuta?",
+      "source_segment_ids": [
+        "call_001-seg-0156"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0054",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 788.551,
+      "t_end_s": 801.447,
+      "confidence_min": 0.548,
+      "low_confidence": false,
+      "text": "No pasa nada. Es mejor no comprar que pagar un precio muy por encima por mala ejecución. En activos muy líquidos, como ETF grandes, la diferencia suele ser pequeña, pero sigue siendo buena práctica.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 788s-801s | conf:0.55]\n[CONTEXTO | turno cliente anterior] ¿Y si no se ejecuta?\nNo pasa nada. Es mejor no comprar que pagar un precio muy por encima por mala ejecución. En activos muy líquidos, como ETF grandes, la diferencia suele ser pequeña, pero sigue siendo buena práctica.",
+      "source_segment_ids": [
+        "call_001-seg-0157",
+        "call_001-seg-0158",
+        "call_001-seg-0159"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0055",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 801.467,
+      "t_end_s": 804.287,
+      "confidence_min": 0.039,
+      "low_confidence": false,
+      "text": "¿Y qué hacemos con la liquidez que tengo ahora?",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 801s-804s | conf:0.04]\n[CONTEXTO | turno cliente anterior] ¿Y si no se ejecuta?\n¿Y qué hacemos con la liquidez que tengo ahora?",
+      "source_segment_ids": [
+        "call_001-seg-0160"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0056",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 805.208,
+      "t_end_s": 831.176,
+      "confidence_min": 0.0,
+      "low_confidence": false,
+      "text": "Propongo mantener una parte como fondo de emergencia y otra parte usarla para las entradas escalonadas. No tocaría el fondo de emergencia. Para la parte invertible, podemos definir un calendario de compras mensuales durante seis meses. Por ejemplo, dividir el monto en seis tramos e ir comprando el ETF principal. Luego, si quieres, destinamos un porcentaje menor a acciones individuales con tesis documentada.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 805s-831s | conf:0.00]\n[CONTEXTO | turno cliente anterior] ¿Y qué hacemos con la liquidez que tengo ahora?\nPropongo mantener una parte como fondo de emergencia y otra parte usarla para las entradas escalonadas. No tocaría el fondo de emergencia. Para la parte invertible, podemos definir un calendario de compras mensuales durante seis meses. Por ejemplo, dividir el monto en seis tramos e ir comprando el ETF principal. Luego, si quieres, destinamos un porcentaje menor a acciones individuales con tesis documentada.",
+      "source_segment_ids": [
+        "call_001-seg-0161",
+        "call_001-seg-0162",
+        "call_001-seg-0163",
+        "call_001-seg-0164",
+        "call_001-seg-0165"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0057",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 831.196,
+      "t_end_s": 833.057,
+      "confidence_min": 0.571,
+      "low_confidence": false,
+      "text": "¿Documentada cómo?",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 831s-833s | conf:0.57]\n[CONTEXTO | turno cliente anterior] ¿Y qué hacemos con la liquidez que tengo ahora?\n¿Documentada cómo?",
+      "source_segment_ids": [
+        "call_001-seg-0166"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0058",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 834.255,
+      "t_end_s": 855.683,
+      "confidence_min": 0.008,
+      "low_confidence": false,
+      "text": "Antes de comprar una acción individual, escribimos una ficha, tesis de inversión, catalizadores, riesgos, valoración, múltiplos comparables, nivel de deuda, margen operativo, free cash flow, expectativa de crecimiento y criterio de salida. Si no podemos explicar por qué compramos, no compramos.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 834s-855s | conf:0.01]\n[CONTEXTO | turno cliente anterior] ¿Documentada cómo?\nAntes de comprar una acción individual, escribimos una ficha, tesis de inversión, catalizadores, riesgos, valoración, múltiplos comparables, nivel de deuda, margen operativo, free cash flow, expectativa de crecimiento y criterio de salida. Si no podemos explicar por qué compramos, no compramos.",
+      "source_segment_ids": [
+        "call_001-seg-0167",
+        "call_001-seg-0168"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0059",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 856.623,
+      "t_end_s": 858.544,
+      "confidence_min": 0.811,
+      "low_confidence": false,
+      "text": "Eso me gusta porque me obliga a pensar.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 856s-858s | conf:0.81]\n[CONTEXTO | turno cliente anterior] ¿Documentada cómo?\nEso me gusta porque me obliga a pensar.",
+      "source_segment_ids": [
+        "call_001-seg-0169"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0060",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 859.745,
+      "t_end_s": 873.19,
+      "confidence_min": 0.562,
+      "low_confidence": false,
+      "text": "Exacto. También definimos el tamaño de posición. El position sizing es clave. Una buena idea con tamaño excesivo puede volverse un problema. Una idea riesgosa con tamaño pequeño puede ser manejable.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 859s-873s | conf:0.56]\n[CONTEXTO | turno cliente anterior] Eso me gusta porque me obliga a pensar.\nExacto. También definimos el tamaño de posición. El position sizing es clave. Una buena idea con tamaño excesivo puede volverse un problema. Una idea riesgosa con tamaño pequeño puede ser manejable.",
+      "source_segment_ids": [
+        "call_001-seg-0170",
+        "call_001-seg-0171",
+        "call_001-seg-0172",
+        "call_001-seg-0173",
+        "call_001-seg-0174"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0061",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 873.99,
+      "t_end_s": 888.195,
+      "confidence_min": 0.002,
+      "low_confidence": false,
+      "text": "Entonces, para resumir. No pasarme de una vez a acciones individuales, aumentar renta variable con ETF como núcleo, comprar gradualmente, cuidar exposición al dólar, revisar costos y mantener rebalanceo.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 873s-888s | conf:0.00]\n[CONTEXTO | turno cliente anterior] Eso me gusta porque me obliga a pensar.\nEntonces, para resumir. No pasarme de una vez a acciones individuales, aumentar renta variable con ETF como núcleo, comprar gradualmente, cuidar exposición al dólar, revisar costos y mantener rebalanceo.",
+      "source_segment_ids": [
+        "call_001-seg-0175",
+        "call_001-seg-0176"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0062",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 889.227,
+      "t_end_s": 910.935,
+      "confidence_min": 0.428,
+      "low_confidence": false,
+      "text": "Correcto. Y agregaría, no confundir rentabilidad esperada con rentabilidad garantizada. Las acciones tienen prima de riesgo porque pueden caer. Puedes tener periodos de drawdown de 20%, 30% o incluso más en mercados extremos. Por eso, la asignación debe ser una que puedas sostener psicológica y financieramente.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 889s-910s | conf:0.43]\n[CONTEXTO | turno cliente anterior] Entonces, para resumir. No pasarme de una vez a acciones individuales, aumentar renta variable con ETF como núcleo, comprar gradualmente, cuidar exposición al dólar, revisar costos y mantener rebalanceo.\nCorrecto. Y agregaría, no confundir rentabilidad esperada con rentabilidad garantizada. Las acciones tienen prima de riesgo porque pueden caer. Puedes tener periodos de drawdown de 20%, 30% o incluso más en mercados extremos. Por eso, la asignación debe ser una que puedas sostener psicológica y financieramente.",
+      "source_segment_ids": [
+        "call_001-seg-0177",
+        "call_001-seg-0178",
+        "call_001-seg-0179",
+        "call_001-seg-0180",
+        "call_001-seg-0181"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0063",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 911.735,
+      "t_end_s": 916.637,
+      "confidence_min": 0.663,
+      "low_confidence": false,
+      "text": "Sí. Creo que 30% en renta variable sería mi límite por ahora.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 911s-916s | conf:0.66]\n[CONTEXTO | turno cliente anterior] Entonces, para resumir. No pasarme de una vez a acciones individuales, aumentar renta variable con ETF como núcleo, comprar gradualmente, cuidar exposición al dólar, revisar costos y mantener rebalanceo.\nSí. Creo que 30% en renta variable sería mi límite por ahora.",
+      "source_segment_ids": [
+        "call_001-seg-0182",
+        "call_001-seg-0183"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0064",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 917.645,
+      "t_end_s": 945.929,
+      "confidence_min": 0.006,
+      "low_confidence": false,
+      "text": "Me parece coherente con lo que hemos hablado en reuniones anteriores. No lo tomaría como recomendación definitiva hasta actualizar tu perfil, pero como rango preliminar, tiene sentido. Podemos estructurarlo así. Aumentar de 15% a 30% en renta variable internacional durante seis meses, mantener renta fija local como estabilizador, conservar liquidez para emergencias y dejar máximo 5% para acciones individuales de aprendizaje.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 917s-945s | conf:0.01]\n[CONTEXTO | turno cliente anterior] Sí. Creo que 30% en renta variable sería mi límite por ahora.\nMe parece coherente con lo que hemos hablado en reuniones anteriores. No lo tomaría como recomendación definitiva hasta actualizar tu perfil, pero como rango preliminar, tiene sentido. Podemos estructurarlo así. Aumentar de 15% a 30% en renta variable internacional durante seis meses, mantener renta fija local como estabilizador, conservar liquidez para emergencias y dejar máximo 5% para acciones individuales de aprendizaje.",
+      "source_segment_ids": [
+        "call_001-seg-0184",
+        "call_001-seg-0185",
+        "call_001-seg-0186",
+        "call_001-seg-0187"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0065",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 946.86,
+      "t_end_s": 950.601,
+      "confidence_min": 0.004,
+      "low_confidence": false,
+      "text": "¿Y para esas acciones individuales, hacemos análisis una por una?",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 946s-950s | conf:0.00]\n[CONTEXTO | turno cliente anterior] Sí. Creo que 30% en renta variable sería mi límite por ahora.\n¿Y para esas acciones individuales, hacemos análisis una por una?",
+      "source_segment_ids": [
+        "call_001-seg-0188"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0066",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 951.607,
+      "t_end_s": 977.026,
+      "confidence_min": 0.003,
+      "low_confidence": false,
+      "text": "Sí, tú me mandas las tres o cuatro compañías que estás mirando y las revisamos. Miramos estados financieros, valoración relativa, crecimiento, beta, volatilidad histórica, correlación con el resto del portafolio y riesgo sectorial. También revisamos si tiene sentido frente al ETF. A veces el ETF ya tiene alta exposición a esas mismas empresas y comprar más genera concentración.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 951s-977s | conf:0.00]\n[CONTEXTO | turno cliente anterior] ¿Y para esas acciones individuales, hacemos análisis una por una?\nSí, tú me mandas las tres o cuatro compañías que estás mirando y las revisamos. Miramos estados financieros, valoración relativa, crecimiento, beta, volatilidad histórica, correlación con el resto del portafolio y riesgo sectorial. También revisamos si tiene sentido frente al ETF. A veces el ETF ya tiene alta exposición a esas mismas empresas y comprar más genera concentración.",
+      "source_segment_ids": [
+        "call_001-seg-0189",
+        "call_001-seg-0190",
+        "call_001-seg-0191",
+        "call_001-seg-0192"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0067",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 977.866,
+      "t_end_s": 986.434,
+      "confidence_min": 0.491,
+      "low_confidence": false,
+      "text": "Buena observación. Si compro un ETF del S&P 500 y además compro las mismas tecnológicas grandes, quedo sobreexpuesto.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 977s-986s | conf:0.49]\n[CONTEXTO | turno cliente anterior] ¿Y para esas acciones individuales, hacemos análisis una por una?\nBuena observación. Si compro un ETF del S&P 500 y además compro las mismas tecnológicas grandes, quedo sobreexpuesto.",
+      "source_segment_ids": [
+        "call_001-seg-0193",
+        "call_001-seg-0194"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0068",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 987.374,
+      "t_end_s": 1000.561,
+      "confidence_min": 0.339,
+      "low_confidence": false,
+      "text": "Exactamente. Eso se llama concentración indirecta. El portafolio parece diversificado, pero realmente depende de los mismos nombres. Por eso miramos las principales posiciones del ETF y su peso sectorial.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 987s-1000s | conf:0.34]\n[CONTEXTO | turno cliente anterior] Buena observación. Si compro un ETF del S&P 500 y además compro las mismas tecnológicas grandes, quedo sobreexpuesto.\nExactamente. Eso se llama concentración indirecta. El portafolio parece diversificado, pero realmente depende de los mismos nombres. Por eso miramos las principales posiciones del ETF y su peso sectorial.",
+      "source_segment_ids": [
+        "call_001-seg-0195",
+        "call_001-seg-0196",
+        "call_001-seg-0197",
+        "call_001-seg-0198"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0069",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 1001.421,
+      "t_end_s": 1004.063,
+      "confidence_min": 0.67,
+      "low_confidence": false,
+      "text": "Perfecto. Entonces, hagamos eso.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 1001s-1004s | conf:0.67]\n[CONTEXTO | turno cliente anterior] Buena observación. Si compro un ETF del S&P 500 y además compro las mismas tecnológicas grandes, quedo sobreexpuesto.\nPerfecto. Entonces, hagamos eso.",
+      "source_segment_ids": [
+        "call_001-seg-0199",
+        "call_001-seg-0200"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0070",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 1005.065,
+      "t_end_s": 1030.126,
+      "confidence_min": 0.001,
+      "low_confidence": false,
+      "text": "Te propongo este plan operativo. Primero, actualizamos tu perfil de riesgo esta semana. Segundo, definimos la asignación objetivo. Tercero, seleccionamos el ETF Core, revisando expense ratio, tracking error, liquidez y spread. Cuarto, programamos las compras mensuales. Quinto, hacemos una lista corta de acciones individuales para análisis fundamental.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 1005s-1030s | conf:0.00]\n[CONTEXTO | turno cliente anterior] Perfecto. Entonces, hagamos eso.\nTe propongo este plan operativo. Primero, actualizamos tu perfil de riesgo esta semana. Segundo, definimos la asignación objetivo. Tercero, seleccionamos el ETF Core, revisando expense ratio, tracking error, liquidez y spread. Cuarto, programamos las compras mensuales. Quinto, hacemos una lista corta de acciones individuales para análisis fundamental.",
+      "source_segment_ids": [
+        "call_001-seg-0201",
+        "call_001-seg-0202",
+        "call_001-seg-0203",
+        "call_001-seg-0204",
+        "call_001-seg-0205",
+        "call_001-seg-0206"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0071",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 1030.946,
+      "t_end_s": 1034.089,
+      "confidence_min": 0.149,
+      "low_confidence": true,
+      "text": "De acuerdo. [BAJA CONFIANZA ASR, no usar como evidencia primaria] ¿Te mando hoy las empresas que tengo en mente?",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 1030s-1034s | conf:0.15]\n[CONTEXTO | turno cliente anterior] Perfecto. Entonces, hagamos eso.\n[BAJA CONFIANZA ASR, no usar como evidencia primaria] De acuerdo. [BAJA CONFIANZA ASR, no usar como evidencia primaria] ¿Te mando hoy las empresas que tengo en mente?",
+      "source_segment_ids": [
+        "call_001-seg-0207",
+        "call_001-seg-0208"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0072",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 1035.115,
+      "t_end_s": 1048.607,
+      "confidence_min": 0.662,
+      "low_confidence": false,
+      "text": "Sí, mándame los stickers, el motivo por el que te interesan y cuánto estabas pensando invertir en cada una. No necesito un análisis perfecto. Quiero ver tu lógica inicial. Con eso, armamos la matriz de evaluación.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 1035s-1048s | conf:0.66]\n[CONTEXTO | turno cliente anterior] De acuerdo. [BAJA CONFIANZA ASR, no usar como evidencia primaria] ¿Te mando hoy las empresas que tengo en mente?\nSí, mándame los stickers, el motivo por el que te interesan y cuánto estabas pensando invertir en cada una. No necesito un análisis perfecto. Quiero ver tu lógica inicial. Con eso, armamos la matriz de evaluación.",
+      "source_segment_ids": [
+        "call_001-seg-0209",
+        "call_001-seg-0210",
+        "call_001-seg-0211",
+        "call_001-seg-0212"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0073",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 1049.448,
+      "t_end_s": 1051.37,
+      "confidence_min": 0.248,
+      "low_confidence": true,
+      "text": "Listo. [BAJA CONFIANZA ASR, no usar como evidencia primaria] Te lo mando esta tarde.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 1049s-1051s | conf:0.25]\n[CONTEXTO | turno cliente anterior] De acuerdo. [BAJA CONFIANZA ASR, no usar como evidencia primaria] ¿Te mando hoy las empresas que tengo en mente?\n[BAJA CONFIANZA ASR, no usar como evidencia primaria] Listo. [BAJA CONFIANZA ASR, no usar como evidencia primaria] Te lo mando esta tarde.",
+      "source_segment_ids": [
+        "call_001-seg-0213",
+        "call_001-seg-0214"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0074",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 1052.283,
+      "t_end_s": 1068.819,
+      "confidence_min": 0.264,
+      "low_confidence": false,
+      "text": "Perfecto. Y una última cosa. No compres nada antes de que revisemos la estructura completa. No por prohibirte, sino para evitar decisiones impulsivas. El mercado siempre va a ofrecer oportunidades. Lo importante es que cada compra encaje dentro del portafolio.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 1052s-1068s | conf:0.26]\n[CONTEXTO | turno cliente anterior] Listo. [BAJA CONFIANZA ASR, no usar como evidencia primaria] Te lo mando esta tarde.\nPerfecto. Y una última cosa. No compres nada antes de que revisemos la estructura completa. No por prohibirte, sino para evitar decisiones impulsivas. El mercado siempre va a ofrecer oportunidades. Lo importante es que cada compra encaje dentro del portafolio.",
+      "source_segment_ids": [
+        "call_001-seg-0215",
+        "call_001-seg-0216",
+        "call_001-seg-0217",
+        "call_001-seg-0218",
+        "call_001-seg-0219",
+        "call_001-seg-0220"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0075",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 1069.64,
+      "t_end_s": 1072.903,
+      "confidence_min": 0.786,
+      "low_confidence": false,
+      "text": "Sí, tranquila. No voy a ejecutar órdenes todavía.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 1069s-1072s | conf:0.79]\n[CONTEXTO | turno cliente anterior] Listo. [BAJA CONFIANZA ASR, no usar como evidencia primaria] Te lo mando esta tarde.\nSí, tranquila. No voy a ejecutar órdenes todavía.",
+      "source_segment_ids": [
+        "call_001-seg-0221",
+        "call_001-seg-0222"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0076",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 1074.015,
+      "t_end_s": 1091.201,
+      "confidence_min": 0.001,
+      "low_confidence": false,
+      "text": "Bien, entonces quedamos así. Tú me envías los stickers y yo preparo la comparación entre ETF, acciones individuales, exposición sectorial, riesgo cambiario y escenarios de volatilidad. En la próxima llamada, revisamos números y definimos el plan de ejecución.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 1074s-1091s | conf:0.00]\n[CONTEXTO | turno cliente anterior] Sí, tranquila. No voy a ejecutar órdenes todavía.\nBien, entonces quedamos así. Tú me envías los stickers y yo preparo la comparación entre ETF, acciones individuales, exposición sectorial, riesgo cambiario y escenarios de volatilidad. En la próxima llamada, revisamos números y definimos el plan de ejecución.",
+      "source_segment_ids": [
+        "call_001-seg-0223",
+        "call_001-seg-0224",
+        "call_001-seg-0225"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0077",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 1092.021,
+      "t_end_s": 1096.542,
+      "confidence_min": 0.061,
+      "low_confidence": true,
+      "text": "[BAJA CONFIANZA ASR, no usar como evidencia primaria] Perfecto, Laura. [BAJA CONFIANZA ASR, no usar como evidencia primaria] Gracias. [BAJA CONFIANZA ASR, no usar como evidencia primaria] Esta conversación me aterrizó bastante.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 1092s-1096s | conf:0.06]\n[CONTEXTO | turno cliente anterior] Sí, tranquila. No voy a ejecutar órdenes todavía.\n[BAJA CONFIANZA ASR, no usar como evidencia primaria] [BAJA CONFIANZA ASR, no usar como evidencia primaria] Perfecto, Laura. [BAJA CONFIANZA ASR, no usar como evidencia primaria] Gracias. [BAJA CONFIANZA ASR, no usar como evidencia primaria] Esta conversación me aterrizó bastante.",
+      "source_segment_ids": [
+        "call_001-seg-0226",
+        "call_001-seg-0227",
+        "call_001-seg-0228"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0078",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 1097.403,
+      "t_end_s": 1101.584,
+      "confidence_min": 0.0,
+      "low_confidence": false,
+      "text": "Con gusto, Andrés. Hablamos esta semana. Que te rinde el día por allá.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 1097s-1101s | conf:0.00]\n[CONTEXTO | turno cliente anterior] [BAJA CONFIANZA ASR, no usar como evidencia primaria] Perfecto, Laura. [BAJA CONFIANZA ASR, no usar como evidencia primaria] Gracias. [BAJA CONFIANZA ASR, no usar como evidencia primaria] Esta conversación me aterrizó bastante.\nCon gusto, Andrés. Hablamos esta semana. Que te rinde el día por allá.",
+      "source_segment_ids": [
+        "call_001-seg-0229",
+        "call_001-seg-0230",
+        "call_001-seg-0231"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0079",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "CLIENTE",
+      "t_start_s": 1102.463,
+      "t_end_s": 1105.312,
+      "confidence_min": 0.727,
+      "low_confidence": false,
+      "text": "Gracias, Laura. Igualmente. Hasta luego.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[CLIENTE | 1102s-1105s | conf:0.73]\n[CONTEXTO | turno cliente anterior] [BAJA CONFIANZA ASR, no usar como evidencia primaria] Perfecto, Laura. [BAJA CONFIANZA ASR, no usar como evidencia primaria] Gracias. [BAJA CONFIANZA ASR, no usar como evidencia primaria] Esta conversación me aterrizó bastante.\nGracias, Laura. Igualmente. Hasta luego.",
+      "source_segment_ids": [
+        "call_001-seg-0232",
+        "call_001-seg-0233",
+        "call_001-seg-0234"
+      ]
+    },
+    {
+      "chunk_id": "call_001-chunk-0080",
+      "call_id": "call_001",
+      "doc_type": "transcript_chunk",
+      "speaker_role": "ASESOR",
+      "t_start_s": 1106.254,
+      "t_end_s": 1106.956,
+      "confidence_min": 0.821,
+      "low_confidence": false,
+      "text": "Hasta luego.",
+      "text_indexable": "[RESUMEN DE LLAMADA: El propósito principal de la llamada es discutir la estrategia de inversión de Andrés, considerando aumentar su exposición a renta variable para lograr mayor rentabilidad a largo plazo, evaluando opciones como acciones individuales, ETF y fondos indexados, y revisando aspectos como perfil de riesgo, asset allocation y timing de entrada.]\n[ASESOR | 1106s-1106s | conf:0.82]\n[CONTEXTO | turno cliente anterior] Gracias, Laura. Igualmente. Hasta luego.\nHasta luego.",
+      "source_segment_ids": [
+        "call_001-seg-0235"
+      ]
+    }
+  ]
+}

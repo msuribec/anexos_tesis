@@ -30,8 +30,8 @@ import json
 from pathlib import Path
 from typing import Any
 
-from config import IndexingConfig
-from logging_utils import configure_logging, get_logger
+from src.config import IndexingConfig
+from src.logging_utils import configure_logging, get_logger
 
 logger = get_logger(__name__)
 
@@ -207,33 +207,3 @@ class EmbedIndexer:
             connection_class=RequestsHttpConnection,
             pool_maxsize=20,
         )
-
-
-if __name__ == "__main__":
-    import argparse
-
-    configure_logging()
-    parser = argparse.ArgumentParser(description="Embebido Cohere v3 + índice HNSW (Anexo D).")
-    parser.add_argument("--chunks-json", required=True, help="Salida de rag_p1_chunk.py.")
-    parser.add_argument("--opensearch-host", required=True)
-    parser.add_argument("--region", default="us-east-1")
-    parser.add_argument("--manual-json", default=None,
-                        help="(Opcional) JSON con las 10 reglas para indexar el manual.")
-    args = parser.parse_args()
-
-    indexer = EmbedIndexer(region_name=args.region)
-    client = EmbedIndexer.make_opensearch_client(args.opensearch_host, region_name=args.region)
-
-    with open(args.chunks_json, encoding="utf-8") as f:
-        call_chunks = json.load(f)["chunks"]
-
-    n = indexer.run(client, call_chunks)
-    logger.info("Fragmentos de transcripción indexados: %s", n)
-
-    if args.manual_json:
-        from rag.chunk import TranscriptChunker
-        with open(args.manual_json, encoding="utf-8") as f:
-            rules = json.load(f)
-        manual_chunks = TranscriptChunker.chunk_manual(rules)
-        m = indexer.run(client, manual_chunks)
-        logger.info("Reglas del manual indexadas: %s", m)

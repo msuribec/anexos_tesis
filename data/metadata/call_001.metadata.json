@@ -12,5 +12,5 @@
   "client_name": "Andres",
   "recording_consent": true,
   "source_audio_path": "data/asr_demo/audio/call_001.wav",
-  "preprocessed_audio_path": "data/preprocessed/call_001.wav",
+  "preprocessed_audio_path": "data/preprocessed/call_001.wav"
 }

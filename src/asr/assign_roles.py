@@ -27,7 +27,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from typing import Any
-from logging_utils import configure_logging, get_logger
+from src.logging_utils import configure_logging, get_logger
 
 logger = get_logger(__name__)
 
@@ -102,7 +102,10 @@ class RoleAssigner:
         """
         import boto3
 
-        client = boto3.client("bedrock-runtime", region_name=self.region_name)
+        client = boto3.client(
+            "bedrock-runtime",
+            region_name=self.region_name
+        )
         prompt = ROLE_ASSIGNMENT_PROMPT.format(
             call_id=call_id,
             direction=direction,
@@ -196,30 +199,3 @@ class RoleAssigner:
             segments=aligned_segments,
         )
         return self._build_gold_json(call_id, aligned_segments, role_map, call_metadata, output_dir)
-
-
-if __name__ == "__main__":
-    import argparse
-
-    configure_logging()
-    parser = argparse.ArgumentParser(
-        description="Asignación de roles Nova Pro + Gold JSON (§5.2)."
-    )
-    parser.add_argument("--call-id", required=True)
-    parser.add_argument("--aligned-json", required=True,
-                        help="Salida de asr_p4_align.py (.aligned.json).")
-    parser.add_argument("--metadata-json", required=True,
-                        help="JSON con metadatos: direction, caller_id, callee_id.")
-    parser.add_argument("--output-dir", default="data/gold")
-    parser.add_argument("--region", default="us-east-1")
-    args = parser.parse_args()
-
-    with open(args.aligned_json, encoding="utf-8") as f:
-        aligned = json.load(f)
-    with open(args.metadata_json, encoding="utf-8") as f:
-        metadata = json.load(f)
-
-    assigner = RoleAssigner(region_name=args.region)
-    gold = assigner.run(args.call_id, aligned["segments"], metadata, args.output_dir)
-    logger.info("Gold JSON construido: %s segmentos", len(gold["segments"]))
-    logger.info("Mapa de roles: %s", gold["role_map"])

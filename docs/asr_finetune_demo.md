@@ -23,13 +23,12 @@ Cada línea del manifiesto es un objeto JSON con:
 Instala el proyecto con las dependencias de ASR:
 
 ```bash
-uv pip install -e '.[asr]' datasets evaluate
+uv pip install -e '.[asr]'
 ```
 
-En algunos entornos recientes, `datasets.Audio` y `torchaudio` requieren
-`torchcodec` para decodificar audio. Instala una versión compatible con tu
-versión de `torch`; la tabla oficial está en
-https://pypi.org/project/torchcodec/.
+El cargador de fine-tuning decodifica los WAV con `soundfile` y usa
+`torchaudio` solo para remuestrear si la frecuencia de muestreo no coincide con
+16 kHz. Esto evita depender de `datasets.Audio`/TorchCodec para el demo.
 
 ## Ejecución del demo
 

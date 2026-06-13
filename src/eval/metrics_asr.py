@@ -20,7 +20,7 @@ from typing import Sequence
 import numpy as np
 import pandas as pd
 
-from logging_utils import configure_logging, get_logger
+from src.logging_utils import configure_logging, get_logger
 
 logger = get_logger(__name__)
 

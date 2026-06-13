@@ -23,9 +23,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from config import RetrievalConfig
-from logging_utils import configure_logging, get_logger
+from src.config import RetrievalConfig
+from src.logging_utils import configure_logging, get_logger
 from sentence_transformers import CrossEncoder
+
 logger = get_logger(__name__)
 
 DEFAULT_LOCAL_CROSS_ENCODER = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
@@ -145,8 +146,3 @@ class Reranker:
         return self._rerank_local(rule_query_text, candidates, top_k)
 
 
-if __name__ == "__main__":
-    configure_logging()
-    cfg = RetrievalConfig.from_yaml()
-    logger.info("Reranking: k'=%s -> k=%s", cfg.candidates_per_method, cfg.final_candidates_k)
-    logger.info("Backends disponibles: 'local' (sentence-transformers), 'bedrock' (Cohere Rerank).")
